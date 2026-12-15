@@ -1,11 +1,18 @@
 [gd_scene format=3 uid="uid://cvunxniqluv48"]
 
 [ext_resource type="Script" uid="uid://cbo46dd2ylo5v" path="res://gleeblorb.gd" id="1_ty6uc"]
+[ext_resource type="Texture2D" uid="uid://dfqa16ci87rqu" path="res://gleeb.png" id="1_vd7dr"]
 [ext_resource type="Texture2D" uid="uid://d1tksr63bgwp5" path="res://gleeb-self.png" id="2_p8bf0"]
 [ext_resource type="Script" uid="uid://ci3er85yluv0s" path="res://cam.gd" id="3_p8bf0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p8bf0"]
 size = Vector2(90, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p8bf0"]
+atlas = ExtResource("1_vd7dr")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a3lvw"]
 
 [node name="gleeblorb" type="Node2D" unique_id=1457955477]
 
@@ -47,5 +54,20 @@ position = Vector2(27.184467, 5.8252435)
 rotation = 1.5707964
 rest = Transform2D(-4.371139e-08, 1, -1, -4.371139e-08, 27.184467, 5.8252435)
 
+[node name="anim" type="AnimationPlayer" parent="gleeblorb" unique_id=1250405754]
+
+[node name="ship" type="Sprite2D" parent="gleeblorb" unique_id=1541112804]
+visible = false
+position = Vector2(0, 4)
+scale = Vector2(3, 3)
+texture = SubResource("AtlasTexture_p8bf0")
+
 [node name="cam" type="Camera2D" parent="." unique_id=351874689]
+zoom = Vector2(0.7, 0.7)
 script = ExtResource("3_p8bf0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1121107143]
+position = Vector2(0, 102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=88856823]
+shape = SubResource("WorldBoundaryShape2D_a3lvw")
