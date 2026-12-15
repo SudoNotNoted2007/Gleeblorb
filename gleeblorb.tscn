@@ -1,3 +1,15 @@
 [gd_scene format=3 uid="uid://cvunxniqluv48"]
 
+[ext_resource type="Texture2D" uid="uid://dfqa16ci87rqu" path="res://gleeb.png" id="1_vd7dr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_an067"]
+atlas = ExtResource("1_vd7dr")
+region = Rect2(0, 0, 64, 64)
+
 [node name="gleeblorb" type="Node2D" unique_id=1457955477]
+
+[node name="gleeblorb" type="CharacterBody2D" parent="." unique_id=1909439353]
+
+[node name="Sprite2D" type="Sprite2D" parent="gleeblorb" unique_id=330732116]
+rotation = -1.5707964
+texture = SubResource("AtlasTexture_an067")
