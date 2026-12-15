@@ -1,26 +1,51 @@
 [gd_scene format=3 uid="uid://cvunxniqluv48"]
 
 [ext_resource type="Script" uid="uid://cbo46dd2ylo5v" path="res://gleeblorb.gd" id="1_ty6uc"]
-[ext_resource type="Texture2D" uid="uid://dfqa16ci87rqu" path="res://gleeb.png" id="1_vd7dr"]
+[ext_resource type="Texture2D" uid="uid://d1tksr63bgwp5" path="res://gleeb-self.png" id="2_p8bf0"]
 [ext_resource type="Script" uid="uid://ci3er85yluv0s" path="res://cam.gd" id="3_p8bf0"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_an067"]
-atlas = ExtResource("1_vd7dr")
-region = Rect2(0, 64, 64, 64)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p8bf0"]
-size = Vector2(90, 60)
+size = Vector2(90, 128)
 
 [node name="gleeblorb" type="Node2D" unique_id=1457955477]
 
 [node name="gleeblorb" type="CharacterBody2D" parent="." unique_id=1909439353]
 script = ExtResource("1_ty6uc")
 
-[node name="Sprite2D" type="Sprite2D" parent="gleeblorb" unique_id=330732116]
-texture = SubResource("AtlasTexture_an067")
+[node name="Sprite2D" type="Polygon2D" parent="gleeblorb" unique_id=1395274795]
+scale = Vector2(3, 3)
+texture = ExtResource("2_p8bf0")
+polygon = PackedVector2Array(-17, -29.4, -17, -27, -21, -24, -21, -14.9, -16, -11.9, -16, -9.6, -12.700001, -10.200001, -17.7, -5.200001, -20, -7, -20, -8.299999, -22.5, -9.4, -24.8, -7, -27.9, -7, -24, 3.4000015, -24, 10.799999, -17, 18.7, -18.3, 19, -19.4, 21.5, -17, 23.8, -17, 26, 16.8, 26, 20, 22.8, 20, 20.2, 15.799999, 16, 16, 14.200001, 22.599998, 10, 24.8, 10, 25.8, -2, 27.400002, -4.5, 25, -6.8999996, 25, -8.200001, 22.8, -9.299999, 18.5, -6.200001, 12.200001, -12, 13.799999, -12, 16.8, -15, 18.2, -15, 20, -18.5, 20, -22.8, 17, -25.8, 17, -28, 7.9000015, -28, -0.10000038, -16.1, -7, -25.7, -7, -27.7)
+uv = PackedVector2Array(15, 2.6, 15, 5, 11, 8, 11, 17.1, 16, 20.1, 16, 22.4, 19.3, 21.8, 14.3, 26.8, 12, 25, 12, 23.7, 9.5, 22.6, 7.2, 25, 4.1, 25, 8, 35.4, 8, 42.8, 15, 50.7, 13.7, 51, 12.6, 53.5, 15, 55.8, 15, 58, 48.8, 58, 52, 54.8, 52, 52.2, 47.8, 48, 48, 46.2, 54.6, 42, 56.8, 42, 57.8, 30, 59.4, 27.5, 57, 25.1, 57, 23.8, 54.8, 22.7, 50.5, 25.8, 44.2, 20, 45.8, 20, 48.8, 17, 50.2, 17, 52, 13.5, 52, 9.2, 49, 6.2, 49, 4, 39.9, 4, 31.9, 15.9, 25, 6.3, 25, 4.3)
+polygons = [PackedInt32Array(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44)]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gleeblorb" unique_id=358660314]
 shape = SubResource("RectangleShape2D_p8bf0")
+
+[node name="skel" type="Skeleton2D" parent="gleeblorb" unique_id=940531184]
+
+[node name="hip" type="Bone2D" parent="gleeblorb/skel" unique_id=1417465555]
+position = Vector2(-2, 55)
+scale = Vector2(1.03, 1.03)
+rest = Transform2D(1.03, 0, 0, 1.03, -2, 55)
+
+[node name="neck" type="Bone2D" parent="gleeblorb/skel/hip" unique_id=1683396474]
+position = Vector2(-0.97087383, -18.446602)
+rest = Transform2D(1, 0, 0, 1, -0.97087383, -18.446602)
+
+[node name="head" type="Bone2D" parent="gleeblorb/skel/hip/neck" unique_id=1861599625]
+position = Vector2(2.9126215, -34.951458)
+rest = Transform2D(1, 0, 0, 1, 2.9126215, -34.951458)
+
+[node name="larm" type="Bone2D" parent="gleeblorb/skel/hip/neck" unique_id=2076214844]
+position = Vector2(-24.271843, 7.7669907)
+rotation = -3.1415925
+rest = Transform2D(-1, -8.742278e-08, 8.742278e-08, -1, -24.271843, 7.7669907)
+
+[node name="rarm" type="Bone2D" parent="gleeblorb/skel/hip/neck" unique_id=2075021028]
+position = Vector2(27.184467, 5.8252435)
+rotation = 1.5707964
+rest = Transform2D(-4.371139e-08, 1, -1, -4.371139e-08, 27.184467, 5.8252435)
 
 [node name="cam" type="Camera2D" parent="." unique_id=351874689]
 script = ExtResource("3_p8bf0")

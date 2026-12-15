@@ -4,7 +4,8 @@ class_name Glee
 const SPEED = 600.0
 const JUMP_VELOCITY = -400.0
 static var pos : Vector2 = Vector2.ZERO
-
+var jumps : int = 0
+const MAX_JUMPS := 2
 func _physics_process(delta: float) -> void:
 	pos = global_position
 	# Add the gravity.
@@ -12,5 +13,5 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 	var dir = Input.get_axis("left","right")
 	velocity.x = lerp(velocity.x,SPEED*dir,1-exp(-2.5*delta))
-
+	
 	move_and_slide()
