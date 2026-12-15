@@ -9,6 +9,7 @@ atlas = ExtResource("1_vd7dr")
 region = Rect2(0, 64, 64, 64)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p8bf0"]
+size = Vector2(60, 60)
 
 [node name="gleeblorb" type="Node2D" unique_id=1457955477]
 
