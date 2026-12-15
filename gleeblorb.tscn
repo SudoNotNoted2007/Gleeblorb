@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cvunxniqluv48"]
 
+[ext_resource type="Script" uid="uid://cbo46dd2ylo5v" path="res://gleeblorb.gd" id="1_ty6uc"]
 [ext_resource type="Texture2D" uid="uid://dfqa16ci87rqu" path="res://gleeb.png" id="1_vd7dr"]
+[ext_resource type="Script" uid="uid://ci3er85yluv0s" path="res://cam.gd" id="3_p8bf0"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_an067"]
 atlas = ExtResource("1_vd7dr")
@@ -9,7 +11,11 @@ region = Rect2(0, 0, 64, 64)
 [node name="gleeblorb" type="Node2D" unique_id=1457955477]
 
 [node name="gleeblorb" type="CharacterBody2D" parent="." unique_id=1909439353]
+script = ExtResource("1_ty6uc")
 
 [node name="Sprite2D" type="Sprite2D" parent="gleeblorb" unique_id=330732116]
 rotation = -1.5707964
 texture = SubResource("AtlasTexture_an067")
+
+[node name="cam" type="Camera2D" parent="." unique_id=351874689]
+script = ExtResource("3_p8bf0")
