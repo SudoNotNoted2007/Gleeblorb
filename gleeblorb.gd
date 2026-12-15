@@ -1,13 +1,14 @@
 extends CharacterBody2D
 class_name Glee
 
-@onready var a: Sprite2D = $ship
-
+@onready var ship: Sprite2D = $ship
+@onready var a: Sprite2D = $Sprite2D
 const SPEED = 600.0
 const JUMP_VELOCITY = -600.0
 static var pos : Vector2 = Vector2.ZERO
 var jumps : int = 0
 const MAX_JUMPS := 2
+var add_speed := 0.0
 
 
 
@@ -16,8 +17,20 @@ const MAX_JUMPS := 2
 #CONTROLLER LETS HIM PRESS BUTTONS ON HIS GLEEPPAD!! KONAMI CODE HERE
 enum States{IDLE,SPACESHIP,STUN,CONTROLLER}
 var s = States.IDLE
+
+var b_tween
+func _bounce() -> void:
+	if b_tween:
+		b_tween.kill()
+	b_tween = create_tween()
+	b_tween.tween_property(a,"scale",Vector2(3.5,2.5),0.1).set_trans(Tween.TRANS_CUBIC)
+	b_tween.tween_property(a,"scale",Vector2(2.5,3.5),0.1).set_trans(Tween.TRANS_CUBIC)
+	b_tween.set_loops()
+
+
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("shift") && s == States.IDLE && is_on_floor():
+		_bounce()
 		velocity.y = JUMP_VELOCITY*3
 		jumps = 1
 		s = States.SPACESHIP
@@ -25,6 +38,9 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	pos = global_position
 	if Input.is_action_just_pressed("ui_accept"):
+		if b_tween:
+			b_tween.kill()
+			a.scale = Vector2(3.0,3.0)
 		print("???")
 		if jumps < MAX_JUMPS:
 			jumps += 1
@@ -46,7 +62,20 @@ func _physics_process(delta: float) -> void:
 		var dir = Input.get_axis("left","right")
 		velocity.x = lerp(velocity.x,SPEED*dir,1-exp(-2.5*delta))
 	if s == States.SPACESHIP:
+		ship.show()
 		var dir = Input.get_vector("left","right","up","down")
-		velocity = lerp(velocity,(SPEED*1.5)*dir,1-exp(-3.5*delta))
+		if dir:
+			ship.scale = Vector2(randf_range(2.8,3.4),randf_range(2.8,3.4))
+			Cam.zoom_offset = lerp(Cam.zoom_offset,Vector2(.4,.4),1-exp(-1.5*delta))
+			add_speed += 8.5
+			add_speed = clampf(add_speed,0.0,2000.0)
+		else:
+			ship.scale = Vector2(3.0,3.0)
+			Cam.zoom_offset = Vector2.ZERO
+			add_speed = 0.0
+		a.rotation_degrees = lerp(a.rotation_degrees,velocity.x/48,1-exp(-8.5*delta))
+		ship.rotation = a.rotation
+		
+		velocity = lerp(velocity,((SPEED+add_speed)*1.5)*dir,1-exp(-3.5*delta))
 	
 	move_and_slide()
