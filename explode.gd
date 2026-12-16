@@ -11,6 +11,8 @@ func _ready() -> void:
 	scale = Vector2(randf_range(2.0,4.5),randf_range(2.0,4.5))
 	if animation == "2":
 		scale = scale + Vector2(2.0,2.0)
-
+	$AudioStreamPlayer2D.stream = preload("res://assets/freesound/public-domain/456434__j0ck0__j0ck0_old_movie_explosion.mp3")
+	$AudioStreamPlayer2D.play()
 func _on_animation_finished() -> void:
+	await $AudioStreamPlayer2D.finished
 	queue_free()
