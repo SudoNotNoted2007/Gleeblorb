@@ -30,7 +30,9 @@ func _bounce() -> void:
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("shift") && s == States.IDLE && is_on_floor():
+		motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 		_bounce()
+		add_speed = 0.0
 		velocity.y = JUMP_VELOCITY*3
 		jumps = 1
 		s = States.SPACESHIP
@@ -56,6 +58,7 @@ func _physics_process(delta: float) -> void:
 			#	velocity.y = JUMP_VELOCITY
 			
 	if s == States.IDLE:
+		motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
 		a.rotation = lerp_angle(a.rotation,0.0,1-exp(-6.5*delta))
 		# Add the gravity.
 		if not is_on_floor():
@@ -66,6 +69,18 @@ func _physics_process(delta: float) -> void:
 		var dir = Input.get_axis("left","right")
 		velocity.x = lerp(velocity.x,SPEED*dir,1-exp(-2.5*delta))
 	if s == States.SPACESHIP:
+		if is_on_wall() && (abs(velocity.x) + abs(velocity.y)) > 1900.0:
+			var coll = move_and_collide(velocity*delta)
+			if coll:
+				velocity = velocity.bounce(coll.get_normal())
+			s = States.IDLE
+			ship.hide()
+			print(get_wall_normal())
+			motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
+			Cam.subtract = Vector2.ZERO
+			Cam.zoom_offset = Vector2.ZERO
+			return
+		Cam.subtract = velocity/3.5
 		ship.show()
 		var dir = Input.get_vector("left","right","up","down")
 		if dir:
@@ -76,9 +91,9 @@ func _physics_process(delta: float) -> void:
 		else:
 			ship.scale = Vector2(3.0,3.0)
 			Cam.zoom_offset = Vector2.ZERO
-			add_speed = lerp(add_speed,0.0,1-exp(-8.5*delta))
+			add_speed = lerp(add_speed,0.0,1-exp(-5.5*delta))
 		a.rotation_degrees = lerp(a.rotation_degrees,(velocity.x/48)+(velocity.y/48)*dir.x,1-exp(-8.5*delta))
-		ship.rotation = a.rotation
+		ship.rotation = rotation
 		
 		velocity = lerp(velocity,((SPEED+add_speed)*1.5)*dir,1-exp(-3.5*delta))
 	

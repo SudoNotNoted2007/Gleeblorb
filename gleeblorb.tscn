@@ -5,8 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://d1tksr63bgwp5" path="res://gleeb-self.png" id="2_p8bf0"]
 [ext_resource type="Script" uid="uid://ci3er85yluv0s" path="res://cam.gd" id="3_p8bf0"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p8bf0"]
-size = Vector2(90, 128)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a3lvw"]
+radius = 37.0
+height = 134.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_p8bf0"]
 atlas = ExtResource("1_vd7dr")
@@ -24,7 +25,7 @@ scale = Vector2(3, 3)
 texture = ExtResource("2_p8bf0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gleeblorb" unique_id=358660314]
-shape = SubResource("RectangleShape2D_p8bf0")
+shape = SubResource("CapsuleShape2D_a3lvw")
 
 [node name="skel" type="Skeleton2D" parent="gleeblorb" unique_id=940531184]
 
