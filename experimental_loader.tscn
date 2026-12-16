@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://08jqg3o0e7x5"]
+
+[ext_resource type="Script" uid="uid://i3iwcqab3ceh" path="res://experimental_thread_loader.gd" id="1_5humn"]
+
+[node name="ExperimentalLoader" type="Node2D" unique_id=429125858]
+process_thread_group = 2
+process_thread_group_order = 0
+process_thread_messages = 0
+script = ExtResource("1_5humn")

@@ -16,6 +16,10 @@ config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
 config/icon="res://icon.svg"
 
+[autoload]
+
+Globals="*uid://ddb8cdr2iun6s"
+
 [display]
 
 window/stretch/mode="canvas_items"
