@@ -70,6 +70,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = lerp(velocity.x,SPEED*dir,1-exp(-2.5*delta))
 	if s == States.SPACESHIP:
 		if is_on_wall() && (abs(velocity.x) + abs(velocity.y)) > 1900.0:
+			Globals.loader_ref._load("res://explode.tscn",true)
 			var coll = move_and_collide(velocity*delta)
 			if coll:
 				velocity = velocity.bounce(coll.get_normal())
@@ -93,7 +94,7 @@ func _physics_process(delta: float) -> void:
 			Cam.zoom_offset = Vector2.ZERO
 			add_speed = lerp(add_speed,0.0,1-exp(-5.5*delta))
 		a.rotation_degrees = lerp(a.rotation_degrees,(velocity.x/48)+(velocity.y/48)*dir.x,1-exp(-8.5*delta))
-		ship.rotation = rotation
+		ship.rotation = a.rotation
 		
 		velocity = lerp(velocity,((SPEED+add_speed)*1.5)*dir,1-exp(-3.5*delta))
 	

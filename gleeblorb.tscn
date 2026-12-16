@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dfqa16ci87rqu" path="res://gleeb.png" id="1_vd7dr"]
 [ext_resource type="Texture2D" uid="uid://d1tksr63bgwp5" path="res://gleeb-self.png" id="2_p8bf0"]
 [ext_resource type="Script" uid="uid://ci3er85yluv0s" path="res://cam.gd" id="3_p8bf0"]
+[ext_resource type="PackedScene" uid="uid://08jqg3o0e7x5" path="res://experimental_loader.tscn" id="5_ykgu5"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a3lvw"]
 radius = 37.0
@@ -69,3 +70,5 @@ position = Vector2(0, 102)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=88856823]
 shape = SubResource("WorldBoundaryShape2D_a3lvw")
+
+[node name="ExperimentalLoader" parent="." unique_id=429125858 instance=ExtResource("5_ykgu5")]
