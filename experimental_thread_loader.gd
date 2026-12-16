@@ -12,7 +12,7 @@ func _load(path : String, load_at_glee : bool = false) -> void:
 	var o = load(path).instantiate()
 	get_parent().add_child(o)
 	if load_at_glee == true:
-		o.global_position = global_position
+		o.global_position = Glee.pos
 
 
 	
