@@ -13,6 +13,8 @@ func _ready() -> void:
 		scale = scale + Vector2(2.0,2.0)
 	$AudioStreamPlayer2D.stream = preload("res://assets/freesound/public-domain/456434__j0ck0__j0ck0_old_movie_explosion.mp3")
 	$AudioStreamPlayer2D.play()
+	$AudioStreamPlayer2D.pitch_scale = randf_range(0.7,1.3)
+	rotation_degrees = randf_range(0.0,360.0)
 func _on_animation_finished() -> void:
 	await $AudioStreamPlayer2D.finished
 	queue_free()
