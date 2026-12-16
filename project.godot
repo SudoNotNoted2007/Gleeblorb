@@ -11,7 +11,9 @@ config_version=5
 [application]
 
 config/name="battletown-game"
+run/main_scene="uid://cvunxniqluv48"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+run/max_fps=60
 config/icon="res://icon.svg"
 
 [display]

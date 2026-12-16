@@ -41,8 +41,11 @@ func _physics_process(delta: float) -> void:
 		if b_tween:
 			b_tween.kill()
 			a.scale = Vector2(3.0,3.0)
+		
 		print("???")
 		if jumps < MAX_JUMPS:
+			Cam.zoom_offset = Vector2.ZERO
+			$ship.hide()
 			jumps += 1
 			s = States.IDLE
 			#if velocity.y > 0.0:
@@ -53,6 +56,7 @@ func _physics_process(delta: float) -> void:
 			#	velocity.y = JUMP_VELOCITY
 			
 	if s == States.IDLE:
+		a.rotation = lerp_angle(a.rotation,0.0,1-exp(-6.5*delta))
 		# Add the gravity.
 		if not is_on_floor():
 			velocity += get_gravity() * delta
@@ -72,8 +76,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			ship.scale = Vector2(3.0,3.0)
 			Cam.zoom_offset = Vector2.ZERO
-			add_speed = 0.0
-		a.rotation_degrees = lerp(a.rotation_degrees,velocity.x/48,1-exp(-8.5*delta))
+			add_speed = lerp(add_speed,0.0,1-exp(-8.5*delta))
+		a.rotation_degrees = lerp(a.rotation_degrees,(velocity.x/48)+(velocity.y/48)*dir.x,1-exp(-8.5*delta))
 		ship.rotation = a.rotation
 		
 		velocity = lerp(velocity,((SPEED+add_speed)*1.5)*dir,1-exp(-3.5*delta))
