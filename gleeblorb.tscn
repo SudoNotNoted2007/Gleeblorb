@@ -62,6 +62,12 @@ position = Vector2(0, 4)
 scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_p8bf0")
 
+[node name="sfx" type="AudioStreamPlayer2D" parent="gleeblorb" unique_id=2050933322]
+max_distance = 9000.0
+attenuation = 0.0
+max_polyphony = 32
+panning_strength = 0.0
+
 [node name="cam" type="Camera2D" parent="." unique_id=351874689]
 zoom = Vector2(0.7, 0.7)
 script = ExtResource("3_p8bf0")

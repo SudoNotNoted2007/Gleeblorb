@@ -37,9 +37,25 @@ func _input(event: InputEvent) -> void:
 		velocity.y = JUMP_VELOCITY*3
 		jumps = 1
 		s = States.SPACESHIP
+	if Input.is_action_just_pressed("e") && s == States.IDLE && is_on_floor():
+		
+		s = States.CONTROLLER
+		#s = States.IDLE
+		#s = States.CONTROLLER
+		return
 	
 func _physics_process(delta: float) -> void:
 	pos = global_position
+	if s == States.CONTROLLER:
+		velocity = lerp(velocity,Vector2.ZERO,1-exp(-5.5*delta))
+		if Input.is_action_just_pressed("e"):
+			$sfx.stream = load("res://assets/freesound/public-domain/A.mp3")
+			$sfx.pitch_scale = randf_range(0.8,1.4)
+			$sfx.play()
+		if Input.is_action_just_pressed("shift"):
+			$sfx.stream = load("res://assets/freesound/public-domain/B.mp3")
+			$sfx.pitch_scale = randf_range(0.8,1.4)
+			$sfx.play()
 	if Input.is_action_just_pressed("ui_accept"):
 		if b_tween:
 			b_tween.kill()
@@ -80,6 +96,8 @@ func _physics_process(delta: float) -> void:
 		
 	
 	if s == States.SPACESHIP:
+		if is_on_wall():
+			add_speed = 0.0
 		if is_on_wall() && (abs(velocity.x) + abs(velocity.y)) > 1900.0:
 			
 			Globals.loader_ref._load("res://explode.tscn",true)
@@ -116,5 +134,6 @@ func _physics_process(delta: float) -> void:
 		ship.rotation = a.rotation
 		
 		velocity = lerp(velocity,((SPEED+add_speed)*1.5)*dir,1-exp(-3.5*delta))
+		
 	
 	move_and_slide()

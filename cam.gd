@@ -2,6 +2,7 @@ extends Camera2D
 class_name Cam
 static var zoom_offset : Vector2 = Vector2.ZERO
 static var subtract : Vector2 = Vector2.ZERO
+
 var def_zoom : Vector2 = Vector2(0.7,0.7)
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
