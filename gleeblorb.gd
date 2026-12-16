@@ -30,6 +30,7 @@ func _bounce() -> void:
 
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("shift") && s == States.IDLE && is_on_floor():
+		a.rotation_degrees = 360
 		motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 		_bounce()
 		add_speed = 0.0
@@ -47,6 +48,7 @@ func _physics_process(delta: float) -> void:
 		print("???")
 		if jumps < MAX_JUMPS:
 			Cam.zoom_offset = Vector2.ZERO
+			Cam.subtract = Cam.zoom_offset
 			$ship.hide()
 			jumps += 1
 			s = States.IDLE
@@ -56,7 +58,12 @@ func _physics_process(delta: float) -> void:
 			#else:
 			#	print("default")
 			#	velocity.y = JUMP_VELOCITY
-			
+	if s == States.STUN:
+		if not is_on_floor():
+			velocity += (get_gravity()*1.5) * delta
+		a.rotation += 0.2
+		if is_on_floor():
+			s = States.IDLE
 	if s == States.IDLE:
 		motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
 		a.rotation = lerp_angle(a.rotation,0.0,1-exp(-6.5*delta))
@@ -68,19 +75,31 @@ func _physics_process(delta: float) -> void:
 				jumps = 0
 		var dir = Input.get_axis("left","right")
 		velocity.x = lerp(velocity.x,SPEED*dir,1-exp(-2.5*delta))
+		
+		
+		
+	
 	if s == States.SPACESHIP:
 		if is_on_wall() && (abs(velocity.x) + abs(velocity.y)) > 1900.0:
+			
 			Globals.loader_ref._load("res://explode.tscn",true)
+			if b_tween:
+				b_tween.kill()
+				a.scale = Vector2(3.0,3.0)
 			var coll = move_and_collide(velocity*delta)
 			if coll:
-				velocity = velocity.bounce(coll.get_normal())
-			s = States.IDLE
+				velocity = velocity.bounce(coll.get_normal())/1.2
+			velocity.x += randf_range(-SPEED,SPEED)
+			s = States.STUN
 			ship.hide()
 			print(get_wall_normal())
 			motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
 			Cam.subtract = Vector2.ZERO
 			Cam.zoom_offset = Vector2.ZERO
 			return
+		
+		
+		
 		Cam.subtract = velocity/3.5
 		ship.show()
 		var dir = Input.get_vector("left","right","up","down")

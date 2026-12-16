@@ -22,6 +22,7 @@ region = Rect2(0, 0, 64, 64)
 script = ExtResource("1_ty6uc")
 
 [node name="Sprite2D" type="Sprite2D" parent="gleeblorb" unique_id=167027095]
+rotation = 6.2831855
 scale = Vector2(3, 3)
 texture = ExtResource("2_p8bf0")
 

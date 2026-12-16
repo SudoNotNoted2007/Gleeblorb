@@ -8,7 +8,7 @@ func _ready() -> void:
 	set_process(false)
 	play(str(anim))
 	print(animation)
-	scale = Vector2(randf_range(2.0,4.5),randf_range(2.0,4.5))
+	scale = Vector2(randf_range(3.0,7.5),randf_range(3.0,7.5))
 	if animation == "2":
 		scale = scale + Vector2(2.0,2.0)
 	$AudioStreamPlayer2D.stream = preload("res://assets/freesound/public-domain/456434__j0ck0__j0ck0_old_movie_explosion.mp3")
