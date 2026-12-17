@@ -1,3 +1,11 @@
 [gd_scene format=3 uid="uid://c6276a6ar1cww"]
 
-[node name="DrawTextTest" type="Sprite2D" unique_id=1480669760]
+[ext_resource type="Script" uid="uid://cw1116bxuky1j" path="res://draw_text_test.gd" id="1_nc04p"]
+
+[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_usknw"]
+
+[node name="DrawTextTest" type="TextureRect" unique_id=677281725]
+texture = SubResource("DrawableTexture2D_usknw")
+script = ExtResource("1_nc04p")
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
