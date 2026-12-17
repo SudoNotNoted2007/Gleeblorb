@@ -9,6 +9,7 @@ static var pos : Vector2 = Vector2.ZERO
 var jumps : int = 0
 const MAX_JUMPS := 2
 var add_speed := 0.0
+var last_dir : int = 1
 
 
 
@@ -77,7 +78,8 @@ func _physics_process(delta: float) -> void:
 	if s == States.STUN:
 		if not is_on_floor():
 			velocity += (get_gravity()*1.5) * delta
-		a.rotation += 0.2
+		##print(last_dir)
+		a.rotation += 0.2*last_dir
 		if is_on_floor():
 			s = States.IDLE
 	if s == States.IDLE:
@@ -121,7 +123,12 @@ func _physics_process(delta: float) -> void:
 		Cam.subtract = velocity/3.5
 		ship.show()
 		var dir = Input.get_vector("left","right","up","down")
+		if Input.is_action_pressed("left") && !Input.is_action_pressed("right"):
+			last_dir = -1
+		if Input.is_action_pressed("right") && !Input.is_action_pressed("left"):
+			last_dir = 1
 		if dir:
+			
 			ship.scale = Vector2(randf_range(2.8,3.4),randf_range(2.8,3.4))
 			Cam.zoom_offset = lerp(Cam.zoom_offset,Vector2(.4,.4),1-exp(-1.5*delta))
 			add_speed += 8.5
