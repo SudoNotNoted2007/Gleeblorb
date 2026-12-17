@@ -131,6 +131,7 @@ func _physics_process(delta: float) -> void:
 			if coll:
 				velocity = velocity.bounce(coll.get_normal())/1.2
 			velocity.x += randf_range(-SPEED,SPEED)
+			velocity.x *= randf_range(0.8,1.3)
 			s = States.STUN
 			ship.hide()
 			print(get_wall_normal())
@@ -149,7 +150,7 @@ func _physics_process(delta: float) -> void:
 			
 			ship.scale = Vector2(randf_range(2.8,3.4),randf_range(2.8,3.4))
 			Cam.zoom_offset = lerp(Cam.zoom_offset,Vector2(.4,.4),1-exp(-1.5*delta))
-			add_speed += 8.5
+			add_speed += 10.5
 			add_speed = clampf(add_speed,0.0,2000.0)
 		else:
 			ship.scale = Vector2(3.0,3.0)
