@@ -16,6 +16,8 @@ region = Rect2(0, 0, 64, 64)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a3lvw"]
 
+[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_ykgu5"]
+
 [node name="gleeblorb" type="Node2D" unique_id=1457955477]
 
 [node name="gleeblorb" type="CharacterBody2D" parent="." unique_id=1909439353]
@@ -79,3 +81,8 @@ position = Vector2(0, 102)
 shape = SubResource("WorldBoundaryShape2D_a3lvw")
 
 [node name="ExperimentalLoader" parent="." unique_id=429125858 instance=ExtResource("5_ykgu5")]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1268751270]
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1389278478]
+texture = SubResource("DrawableTexture2D_ykgu5")

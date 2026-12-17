@@ -77,6 +77,7 @@ func _physics_process(delta: float) -> void:
 		
 		print("???")
 		if jumps < MAX_JUMPS:
+			Cam.shake = 0.0
 			_anim_scale()
 			Cam.zoom_offset = Vector2.ZERO
 			Cam.subtract = Cam.zoom_offset
@@ -95,6 +96,7 @@ func _physics_process(delta: float) -> void:
 		##print(last_dir)
 		a.rotation += 0.2*last_dir
 		if is_on_floor():
+			Cam.shake = 0.0
 			s = States.IDLE
 	if s == States.IDLE:
 		motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
@@ -122,7 +124,7 @@ func _physics_process(delta: float) -> void:
 		if is_on_wall():
 			add_speed = 0.0
 		if is_on_wall() && (abs(velocity.x) + abs(velocity.y)) > 1900.0:
-			
+			Cam.shake *= 1.2
 			Globals.loader_ref._load("res://explode.tscn",true)
 			if b_tween:
 				b_tween.kill()
@@ -145,13 +147,14 @@ func _physics_process(delta: float) -> void:
 		Cam.subtract = velocity/3.5
 		ship.show()
 		var dir = Input.get_vector("left","right","up","down")
-		
+		Cam.shake = add_speed/12
 		if dir:
 			
 			ship.scale = Vector2(randf_range(2.8,3.4),randf_range(2.8,3.4))
 			Cam.zoom_offset = lerp(Cam.zoom_offset,Vector2(.4,.4),1-exp(-1.5*delta))
 			add_speed += 10.5
-			add_speed = clampf(add_speed,0.0,2000.0)
+			
+			add_speed = clampf(add_speed,0.0,2500.0)
 		else:
 			ship.scale = Vector2(3.0,3.0)
 			Cam.zoom_offset = Vector2.ZERO
