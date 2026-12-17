@@ -28,12 +28,14 @@ func _bounce() -> void:
 	b_tween.tween_property(a,"scale",Vector2(2.5,3.5),0.1).set_trans(Tween.TRANS_CUBIC)
 	b_tween.set_loops()
 
-func _anim_scale(scalar: Vector2 = Vector2(4.5,2.5)) -> void:
+func _anim_scale(rand: bool = false, scalar: Vector2 = Vector2(4.5,2.5)) -> void:
 	if b_tween:
 		b_tween.kill()
 	b_tween = create_tween()
 	a.scale = scalar
-	b_tween.tween_property(a,"scale",Vector2(3.0,3.0),0.4).set_trans(Tween.TRANS_CUBIC)
+	if rand == true:
+		a.scale = Vector2(randf_range(2.5,4.6),randf_range(1.5,4.6))
+	b_tween.tween_property(a,"scale",Vector2(3.0,3.0),0.4).set_trans(Tween.TRANS_BACK)
 
 func _chklastdir() -> void:
 	if Input.is_action_pressed("left") && !Input.is_action_pressed("right"):
@@ -66,32 +68,40 @@ func _physics_process(delta: float) -> void:
 		#
 		# Im so sorry for this DISGRACEFUL wall
 		#
-		
-		if Input.is_action_just_pressed("e"):
-			$sfx.stream = load("res://assets/freesound/public-domain/A.mp3")
-			$sfx.pitch_scale = randf_range(0.8,1.4)
-			$sfx.play()
-		if Input.is_action_just_pressed("shift"):
-			$sfx.stream = load("res://assets/freesound/public-domain/B.mp3")
-			$sfx.pitch_scale = randf_range(0.8,1.4)
-			$sfx.play()
-		if dir.x < -0.3 && $sfx.stream != load("res://assets/freesound/public-domain/left.mp3"):
-			$sfx.stream = load("res://assets/freesound/public-domain/left.mp3")
-			$sfx.pitch_scale = randf_range(0.8,1.4)
-			$sfx.play()
-		if dir.x > 0.3 && $sfx.stream != load("res://assets/freesound/public-domain/right.mp3"):
-			$sfx.stream = load("res://assets/freesound/public-domain/right.mp3")
-			$sfx.pitch_scale = randf_range(0.8,1.4)
-			$sfx.play()
-		if dir.y > 0.3 && $sfx.stream != load("res://assets/freesound/public-domain/down.mp3"):
-			$sfx.stream = load("res://assets/freesound/public-domain/down.mp3")
-			$sfx.pitch_scale = randf_range(0.8,1.4)
-			$sfx.play()
-		if dir.y < -0.3 && $sfx.stream != load("res://assets/freesound/public-domain/up.mp3"):
-			$sfx.stream = load("res://assets/freesound/public-domain/up.mp3")
-			$sfx.pitch_scale = randf_range(0.8,1.4)
-			$sfx.play()
+		if $sfx.playing == false:
+			if Input.is_action_just_pressed("e"):
+				_anim_scale(true)
+				$sfx.stream = load("res://assets/freesound/public-domain/A.mp3")
+				$sfx.pitch_scale = randf_range(0.8,1.4)
+				$sfx.play()
+				
+			if Input.is_action_just_pressed("shift"):
+				_anim_scale(true)
+				$sfx.stream = load("res://assets/freesound/public-domain/B.mp3")
+				$sfx.pitch_scale = randf_range(0.8,1.4)
+				$sfx.play()
+			if dir.x < -0.3 && $sfx.stream != load("res://assets/freesound/public-domain/left.mp3"):
+				_anim_scale(true)
+				$sfx.stream = load("res://assets/freesound/public-domain/left.mp3")
+				$sfx.pitch_scale = randf_range(0.8,1.4)
+				$sfx.play()
+			if dir.x > 0.3 && $sfx.stream != load("res://assets/freesound/public-domain/right.mp3"):
+				_anim_scale(true)
+				$sfx.stream = load("res://assets/freesound/public-domain/right.mp3")
+				$sfx.pitch_scale = randf_range(0.8,1.4)
+				$sfx.play()
+			if dir.y > 0.3 && $sfx.stream != load("res://assets/freesound/public-domain/down.mp3"):
+				_anim_scale(true)
+				$sfx.stream = load("res://assets/freesound/public-domain/down.mp3")
+				$sfx.pitch_scale = randf_range(0.8,1.4)
+				$sfx.play()
+			if dir.y < -0.3 && $sfx.stream != load("res://assets/freesound/public-domain/up.mp3"):
+				_anim_scale(true)
+				$sfx.stream = load("res://assets/freesound/public-domain/up.mp3")
+				$sfx.pitch_scale = randf_range(0.8,1.4)
+				$sfx.play()
 		if dir == Vector2.ZERO && $sfx.playing == false && $sfx.stream != load("res://assets/freesound/public-domain/A.mp3") && $sfx.stream != load("res://assets/freesound/public-domain/B.mp3"):
+			
 			$sfx.stream = null
 			
 	if Input.is_action_just_pressed("ui_accept"):
