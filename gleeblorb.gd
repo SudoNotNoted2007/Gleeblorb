@@ -157,6 +157,10 @@ func _physics_process(delta: float) -> void:
 	if s == States.SPACESHIP:
 		if is_on_wall():
 			add_speed = 0.0
+			var coll = move_and_collide(velocity*delta)
+			if coll:
+				velocity = velocity.bounce(coll.get_normal())
+			
 		if is_on_wall() && (abs(velocity.x) + abs(velocity.y)) > 1900.0:
 			Cam.shake *= 1.2
 			Globals.loader_ref._load("res://explode.tscn",true)

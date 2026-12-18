@@ -6,8 +6,6 @@
 [ext_resource type="Script" uid="uid://ci3er85yluv0s" path="res://cam.gd" id="3_p8bf0"]
 [ext_resource type="Texture2D" uid="uid://bsdybbphxqqru" path="res://beam.png" id="4_8hsio"]
 [ext_resource type="Script" uid="uid://cm0xmffdiv5hy" path="res://beam.gd" id="5_x3r4a"]
-[ext_resource type="PackedScene" uid="uid://08jqg3o0e7x5" path="res://experimental_loader.tscn" id="5_ykgu5"]
-[ext_resource type="PackedScene" uid="uid://28iwi7df73ki" path="res://bumper.tscn" id="6_i00rg"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a3lvw"]
 radius = 37.0
@@ -46,9 +44,8 @@ animations = [{
 "speed": 24.0
 }]
 
-[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_a3lvw"]
-
-[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_ykgu5"]
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_qp4m0"]
+points = PackedVector2Array(-5, -53, 5, -53, 45, 65, -45, 65)
 
 [node name="gleeblorb" type="Node2D" unique_id=1457955477]
 
@@ -91,18 +88,25 @@ rest = Transform2D(-4.371139e-08, 1, -1, -4.371139e-08, 27.184467, 5.8252435)
 [node name="anim" type="AnimationPlayer" parent="gleeblorb" unique_id=1250405754]
 
 [node name="ship" type="Sprite2D" parent="gleeblorb" unique_id=1541112804]
+visible = false
 position = Vector2(0, 4)
 scale = Vector2(3, 3)
 texture = SubResource("AtlasTexture_p8bf0")
 
 [node name="spr" type="AnimatedSprite2D" parent="gleeblorb/ship" unique_id=299844009]
+visible = false
 modulate = Color(1, 1, 1, 0.56078434)
 z_index = -1
 position = Vector2(0, 81)
 sprite_frames = SubResource("SpriteFrames_mpuvq")
 autoplay = "default"
-frame_progress = 0.542395
+frame_progress = 0.2758233
 script = ExtResource("5_x3r4a")
+
+[node name="Area2D" type="Area2D" parent="gleeblorb/ship/spr" unique_id=1765663771]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gleeblorb/ship/spr/Area2D" unique_id=14914975]
+shape = SubResource("ConvexPolygonShape2D_qp4m0")
 
 [node name="sfx" type="AudioStreamPlayer2D" parent="gleeblorb" unique_id=2050933322]
 max_distance = 9000.0
@@ -113,20 +117,3 @@ panning_strength = 0.0
 [node name="cam" type="Camera2D" parent="." unique_id=351874689]
 zoom = Vector2(0.7, 0.7)
 script = ExtResource("3_p8bf0")
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1121107143]
-position = Vector2(0, 102)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=88856823]
-shape = SubResource("WorldBoundaryShape2D_a3lvw")
-
-[node name="ExperimentalLoader" parent="." unique_id=429125858 instance=ExtResource("5_ykgu5")]
-
-[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1268751270]
-
-[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=1389278478]
-texture = SubResource("DrawableTexture2D_ykgu5")
-
-[node name="bumper" parent="." unique_id=2128067164 instance=ExtResource("6_i00rg")]
-position = Vector2(384, -265)
-scale = Vector2(4, 4)

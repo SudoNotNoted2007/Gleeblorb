@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b74fj2xfksrdn"]
+
+[ext_resource type="PackedScene" uid="uid://08jqg3o0e7x5" path="res://experimental_loader.tscn" id="1_feb5d"]
+[ext_resource type="PackedScene" uid="uid://28iwi7df73ki" path="res://bumper.tscn" id="2_fc0e3"]
+[ext_resource type="PackedScene" uid="uid://cvunxniqluv48" path="res://gleeblorb.tscn" id="3_7jktm"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ryrav"]
+
+[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_eow3j"]
+
+[node name="game" type="Node2D" unique_id=1711668575]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=795926434]
+position = Vector2(0, 102)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1823326624]
+shape = SubResource("WorldBoundaryShape2D_ryrav")
+
+[node name="ExperimentalLoader" parent="." unique_id=429125858 instance=ExtResource("1_feb5d")]
+
+[node name="Parallax2D" type="Parallax2D" parent="." unique_id=1311794838]
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D" unique_id=374912023]
+texture = SubResource("DrawableTexture2D_eow3j")
+
+[node name="bumper" parent="." unique_id=81334650 instance=ExtResource("2_fc0e3")]
+position = Vector2(384, -265)
+scale = Vector2(4, 4)
+
+[node name="gleeblorb" parent="." unique_id=1457955477 instance=ExtResource("3_7jktm")]
