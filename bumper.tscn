@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://28iwi7df73ki"]
+
+[ext_resource type="Script" uid="uid://dnpjq73jpiwpg" path="res://bumper.gd" id="1_h31vo"]
+[ext_resource type="Texture2D" uid="uid://d1tksr63bgwp5" path="res://gleeb-self.png" id="1_hrt4a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_d8d4l"]
+radius = 48.010414
+
+[node name="bumper" type="Area2D" unique_id=81334650]
+script = ExtResource("1_h31vo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1199147213]
+scale = Vector2(2, 2)
+texture = ExtResource("1_hrt4a")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1763768387]
+shape = SubResource("CircleShape2D_d8d4l")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
