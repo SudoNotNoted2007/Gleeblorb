@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ci3er85yluv0s" path="res://cam.gd" id="3_p8bf0"]
 [ext_resource type="Texture2D" uid="uid://bsdybbphxqqru" path="res://beam.png" id="4_8hsio"]
 [ext_resource type="Script" uid="uid://cm0xmffdiv5hy" path="res://beam.gd" id="5_x3r4a"]
+[ext_resource type="PackedScene" uid="uid://csnsb1su1cx80" path="res://mobile.tscn" id="7_46ls2"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a3lvw"]
 radius = 37.0
@@ -100,7 +101,7 @@ z_index = -1
 position = Vector2(0, 81)
 sprite_frames = SubResource("SpriteFrames_mpuvq")
 autoplay = "default"
-frame_progress = 0.2758233
+frame_progress = 0.54406166
 script = ExtResource("5_x3r4a")
 
 [node name="Area2D" type="Area2D" parent="gleeblorb/ship/spr" unique_id=1765663771]
@@ -117,3 +118,6 @@ panning_strength = 0.0
 [node name="cam" type="Camera2D" parent="." unique_id=351874689]
 zoom = Vector2(0.7, 0.7)
 script = ExtResource("3_p8bf0")
+
+[node name="mobile" parent="cam" unique_id=131958115 instance=ExtResource("7_46ls2")]
+layer = 5

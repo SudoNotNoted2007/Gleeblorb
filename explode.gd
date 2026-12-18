@@ -1,9 +1,9 @@
 extends AnimatedSprite2D
 
-var anim = randi_range(1,2)
+var anim = 1
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	anim = randi_range(1,2)
+	#anim = randi_range(1,2)
 	set_physics_process(false)
 	set_process(false)
 	play(str(anim))
