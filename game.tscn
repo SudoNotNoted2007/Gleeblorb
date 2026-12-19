@@ -50,7 +50,7 @@ position = Vector2(-1082, -1799)
 scale = Vector2(4, 4)
 
 [node name="bumper5" parent="." unique_id=927394135 instance=ExtResource("2_fc0e3")]
-position = Vector2(938, -2110)
+position = Vector2(988, -2163)
 scale = Vector2(4, 4)
 
 [node name="bumper6" parent="." unique_id=1781316499 instance=ExtResource("2_fc0e3")]
