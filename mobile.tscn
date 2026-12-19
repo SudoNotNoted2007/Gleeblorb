@@ -1,0 +1,83 @@
+[gd_scene format=3 uid="uid://csnsb1su1cx80"]
+
+[ext_resource type="Script" uid="uid://kegfe623vnfy" path="res://mobile.gd" id="1_bj8h8"]
+[ext_resource type="Texture2D" uid="uid://d1tksr63bgwp5" path="res://gleeb-self.png" id="2_ui7j4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iduc2"]
+size = Vector2(64, 64)
+
+[node name="mobile" type="CanvasLayer" unique_id=131958115]
+layer = 5
+script = ExtResource("1_bj8h8")
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="." unique_id=1947201571]
+custom_minimum_size = Vector2(500, 500)
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -500.0
+offset_right = 500.0
+grow_vertical = 0
+joystick_mode = 1
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
+
+[node name="b" type="VBoxContainer" parent="." unique_id=120551930]
+custom_minimum_size = Vector2(290, 350)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -128.0
+offset_top = -128.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="jump" type="ColorRect" parent="b" unique_id=354674284]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="buttons" type="HBoxContainer" parent="b" unique_id=995030963]
+layout_mode = 2
+
+[node name="ship" type="ColorRect" parent="b/buttons" unique_id=2050281176]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="pad" type="ColorRect" parent="b/buttons" unique_id=866364491]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+
+[node name="j" type="TouchScreenButton" parent="." unique_id=1206752414]
+unique_name_in_owner = true
+scale = Vector2(2, 2)
+texture_normal = ExtResource("2_ui7j4")
+shape = SubResource("RectangleShape2D_iduc2")
+action = "ui_accept"
+visibility_mode = 1
+
+[node name="s" type="TouchScreenButton" parent="." unique_id=402311326]
+unique_name_in_owner = true
+scale = Vector2(2, 2)
+texture_normal = ExtResource("2_ui7j4")
+shape = SubResource("RectangleShape2D_iduc2")
+action = "shift"
+visibility_mode = 1
+
+[node name="e" type="TouchScreenButton" parent="." unique_id=788094749]
+unique_name_in_owner = true
+scale = Vector2(2, 2)
+texture_normal = ExtResource("2_ui7j4")
+shape = SubResource("RectangleShape2D_iduc2")
+action = "e"
+visibility_mode = 1
