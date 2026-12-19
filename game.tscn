@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://r8hlbj3vbpxb" path="res://crapsky.png" id="5_ryrav"]
 [ext_resource type="Texture2D" uid="uid://c78jiabjyjcnu" path="res://crapclouds1.png" id="6_eow3j"]
 [ext_resource type="Texture2D" uid="uid://dxkxvup8e5rgk" path="res://crapclouds2.png" id="7_eow3j"]
+[ext_resource type="PackedScene" uid="uid://7tim4uwwaeju" path="res://flooring.tscn" id="8_j5wjh"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ryrav"]
 
@@ -38,6 +39,50 @@ texture = SubResource("DrawableTexture2D_eow3j")
 
 [node name="bumper" parent="." unique_id=81334650 instance=ExtResource("2_fc0e3")]
 position = Vector2(384, -265)
+scale = Vector2(4, 4)
+
+[node name="bumper15" parent="." unique_id=764326616 instance=ExtResource("2_fc0e3")]
+position = Vector2(7117, -3189)
+scale = Vector2(4, 4)
+
+[node name="bumper16" parent="." unique_id=347251650 instance=ExtResource("2_fc0e3")]
+position = Vector2(5451, -1829)
+scale = Vector2(4, 4)
+
+[node name="bumper17" parent="." unique_id=236260397 instance=ExtResource("2_fc0e3")]
+position = Vector2(8035, -1523)
+scale = Vector2(4, 4)
+
+[node name="bumper18" parent="." unique_id=424753885 instance=ExtResource("2_fc0e3")]
+position = Vector2(5757, -4617)
+scale = Vector2(4, 4)
+
+[node name="bumper19" parent="." unique_id=160358930 instance=ExtResource("2_fc0e3")]
+position = Vector2(7967, -5161)
+scale = Vector2(4, 4)
+
+[node name="bumper20" parent="." unique_id=1073346385 instance=ExtResource("2_fc0e3")]
+position = Vector2(5995, -6317)
+scale = Vector2(4, 4)
+
+[node name="bumper21" parent="." unique_id=1633662640 instance=ExtResource("2_fc0e3")]
+position = Vector2(8205, -6589)
+scale = Vector2(4, 4)
+
+[node name="bumper22" parent="." unique_id=812168544 instance=ExtResource("2_fc0e3")]
+position = Vector2(7117, -7506)
+scale = Vector2(4, 4)
+
+[node name="bumper23" parent="." unique_id=1455358761 instance=ExtResource("2_fc0e3")]
+position = Vector2(5145, -8594)
+scale = Vector2(4, 4)
+
+[node name="bumper24" parent="." unique_id=105082065 instance=ExtResource("2_fc0e3")]
+position = Vector2(10076, -501)
+scale = Vector2(4, 4)
+
+[node name="bumper25" parent="." unique_id=203252360 instance=ExtResource("2_fc0e3")]
+position = Vector2(10076, -501)
 scale = Vector2(4, 4)
 
 [node name="bumper2" parent="." unique_id=1896510697 instance=ExtResource("2_fc0e3")]
@@ -170,3 +215,13 @@ repeat_times = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=1357159564]
 texture = ExtResource("7_eow3j")
+
+[node name="flooring" parent="." unique_id=1104591495 instance=ExtResource("8_j5wjh")]
+position = Vector2(11802, -1935)
+scale = Vector2(148.07281, 17.324976)
+
+[node name="flooring2" parent="." unique_id=1361504662 instance=ExtResource("8_j5wjh")]
+position = Vector2(9691, -3808)
+scale = Vector2(40.10979, 147.18486)
+
+[editable path="flooring"]
