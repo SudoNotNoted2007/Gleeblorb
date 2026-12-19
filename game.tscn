@@ -224,4 +224,17 @@ scale = Vector2(148.07281, 17.324976)
 position = Vector2(9691, -3808)
 scale = Vector2(40.10979, 147.18486)
 
+[node name="flooring3" parent="." unique_id=1392990930 instance=ExtResource("8_j5wjh")]
+position = Vector2(-36818, -5486)
+scale = Vector2(72.2912, 590.8092)
+
+[node name="flooring5" parent="." unique_id=2063974933 instance=ExtResource("8_j5wjh")]
+position = Vector2(26893, -4951.9995)
+scale = Vector2(72.2912, 590.8092)
+
+[node name="flooring4" parent="." unique_id=409699254 instance=ExtResource("8_j5wjh")]
+position = Vector2(-4696, -15517)
+rotation = 1.5707964
+scale = Vector2(140.31245, 2203.85)
+
 [editable path="flooring"]
