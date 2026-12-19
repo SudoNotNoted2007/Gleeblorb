@@ -137,6 +137,106 @@ scale = Vector2(4, 4)
 position = Vector2(392, -4548)
 scale = Vector2(4, 4)
 
+[node name="bumper26" parent="." unique_id=1702223753 instance=ExtResource("2_fc0e3")]
+position = Vector2(-18508, -5722)
+scale = Vector2(4, 4)
+
+[node name="bumper27" parent="." unique_id=1386195966 instance=ExtResource("2_fc0e3")]
+position = Vector2(-12991, -2200)
+scale = Vector2(4, 4)
+
+[node name="bumper28" parent="." unique_id=797644797 instance=ExtResource("2_fc0e3")]
+position = Vector2(-33300, -3374)
+scale = Vector2(4, 4)
+
+[node name="bumper29" parent="." unique_id=661426617 instance=ExtResource("2_fc0e3")]
+position = Vector2(-25904, -11122)
+scale = Vector2(4, 4)
+
+[node name="bumper30" parent="." unique_id=1243757122 instance=ExtResource("2_fc0e3")]
+position = Vector2(-23791, -4548)
+scale = Vector2(4, 4)
+
+[node name="bumper31" parent="." unique_id=265650089 instance=ExtResource("2_fc0e3")]
+position = Vector2(-33044, -8338)
+scale = Vector2(4, 4)
+
+[node name="bumper32" parent="." unique_id=2116286743 instance=ExtResource("2_fc0e3")]
+position = Vector2(-23535, -8594)
+scale = Vector2(4, 4)
+
+[node name="bumper33" parent="." unique_id=1443100040 instance=ExtResource("2_fc0e3")]
+position = Vector2(-9213, -11378)
+scale = Vector2(4, 4)
+
+[node name="bumper34" parent="." unique_id=1574135647 instance=ExtResource("2_fc0e3")]
+position = Vector2(-8957, -7443)
+scale = Vector2(4, 4)
+
+[node name="bumper35" parent="." unique_id=1717554248 instance=ExtResource("2_fc0e3")]
+position = Vector2(-8018, -3569)
+scale = Vector2(4, 4)
+
+[node name="bumper36" parent="." unique_id=717693200 instance=ExtResource("2_fc0e3")]
+position = Vector2(-16470, -10378)
+scale = Vector2(4, 4)
+
+[node name="bumper37" parent="." unique_id=1044280316 instance=ExtResource("2_fc0e3")]
+position = Vector2(-12991, -7250)
+scale = Vector2(4, 4)
+
+[node name="bumper38" parent="." unique_id=682106860 instance=ExtResource("2_fc0e3")]
+position = Vector2(23518, -6546)
+scale = Vector2(4, 4)
+
+[node name="bumper39" parent="." unique_id=110093767 instance=ExtResource("2_fc0e3")]
+position = Vector2(20701, -1620)
+scale = Vector2(4, 4)
+
+[node name="bumper40" parent="." unique_id=188555048 instance=ExtResource("2_fc0e3")]
+position = Vector2(16475, -6081)
+scale = Vector2(4, 4)
+
+[node name="bumper41" parent="." unique_id=136502512 instance=ExtResource("2_fc0e3")]
+position = Vector2(11802, -7762)
+scale = Vector2(4, 4)
+
+[node name="bumper42" parent="." unique_id=506915221 instance=ExtResource("2_fc0e3")]
+position = Vector2(14267, -5297)
+scale = Vector2(4, 4)
+
+[node name="bumper43" parent="." unique_id=284035596 instance=ExtResource("2_fc0e3")]
+position = Vector2(16219, -3749)
+scale = Vector2(4, 4)
+
+[node name="bumper44" parent="." unique_id=335097871 instance=ExtResource("2_fc0e3")]
+position = Vector2(16219, -2575)
+scale = Vector2(4, 4)
+
+[node name="bumper45" parent="." unique_id=1078748500 instance=ExtResource("2_fc0e3")]
+position = Vector2(15280, -1636)
+scale = Vector2(4, 4)
+
+[node name="bumper46" parent="." unique_id=134109396 instance=ExtResource("2_fc0e3")]
+position = Vector2(14576, -1284)
+scale = Vector2(4, 4)
+
+[node name="bumper47" parent="." unique_id=712337408 instance=ExtResource("2_fc0e3")]
+position = Vector2(14576, -4101)
+scale = Vector2(4, 4)
+
+[node name="bumper48" parent="." unique_id=5823841 instance=ExtResource("2_fc0e3")]
+position = Vector2(12580, -5158)
+scale = Vector2(4, 4)
+
+[node name="bumper49" parent="." unique_id=1934374827 instance=ExtResource("2_fc0e3")]
+position = Vector2(10232, -7154)
+scale = Vector2(4, 4)
+
+[node name="bumper50" parent="." unique_id=831879096 instance=ExtResource("2_fc0e3")]
+position = Vector2(10232, -7154)
+scale = Vector2(4, 4)
+
 [node name="gleeblorb" parent="." unique_id=1457955477 instance=ExtResource("3_7jktm")]
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=513048503]
