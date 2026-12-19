@@ -4,6 +4,9 @@
 [ext_resource type="PackedScene" uid="uid://28iwi7df73ki" path="res://bumper.tscn" id="2_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://cvunxniqluv48" path="res://gleeblorb.tscn" id="3_7jktm"]
 [ext_resource type="Texture2D" uid="uid://dnkc4a5f78auk" path="res://square.png" id="4_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://r8hlbj3vbpxb" path="res://crapsky.png" id="5_ryrav"]
+[ext_resource type="Texture2D" uid="uid://c78jiabjyjcnu" path="res://crapclouds1.png" id="6_eow3j"]
+[ext_resource type="Texture2D" uid="uid://dxkxvup8e5rgk" path="res://crapclouds2.png" id="7_eow3j"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ryrav"]
 
@@ -138,3 +141,32 @@ shape = SubResource("RectangleShape2D_ui7j4")
 position = Vector2(8359, 1634)
 scale = Vector2(1259.1351, 6446.8193)
 texture = ExtResource("4_fc0e3")
+
+[node name="Parallax2D2" type="Parallax2D" parent="." unique_id=873386442]
+z_index = -50
+repeat_size = Vector2(1920, 1080)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D2" unique_id=487922893]
+texture = ExtResource("5_ryrav")
+
+[node name="Parallax2D3" type="Parallax2D" parent="." unique_id=2091131187]
+z_index = -50
+scroll_scale = Vector2(0.4, 0.4)
+scroll_offset = Vector2(0, -1080)
+repeat_size = Vector2(1920, 3240)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D3" unique_id=1292140311]
+texture = ExtResource("6_eow3j")
+
+[node name="Parallax2D4" type="Parallax2D" parent="." unique_id=967698324]
+z_index = -50
+scroll_scale = Vector2(0.4, 0.4)
+scroll_offset = Vector2(1080, 0)
+repeat_size = Vector2(1920, 3240)
+autoscroll = Vector2(200, 0)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Parallax2D4" unique_id=1357159564]
+texture = ExtResource("7_eow3j")
