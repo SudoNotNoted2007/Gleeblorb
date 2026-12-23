@@ -8,7 +8,7 @@ friction = 0.6
 bounce = 0.5
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_46ls2"]
-radius = 64.629715
+radius = 80.0
 
 [node name="test-phys-obj" type="RigidBody2D" unique_id=1858452155]
 physics_material_override = SubResource("PhysicsMaterial_xln8v")

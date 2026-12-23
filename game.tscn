@@ -27,6 +27,18 @@ size = Vector2(8582, 1221)
 
 [node name="test-phys-obj" parent="." unique_id=1858452155 instance=ExtResource("3_vef74")]
 
+[node name="test-phys-obj2" parent="." unique_id=1993240647 instance=ExtResource("3_vef74")]
+position = Vector2(-429, -143)
+
+[node name="test-phys-obj3" parent="." unique_id=909930375 instance=ExtResource("3_vef74")]
+position = Vector2(-238, -119)
+
+[node name="test-phys-obj4" parent="." unique_id=488814983 instance=ExtResource("3_vef74")]
+position = Vector2(-703, -24)
+
+[node name="test-phys-obj5" parent="." unique_id=1944111264 instance=ExtResource("3_vef74")]
+position = Vector2(-834, -143)
+
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=795926434]
 position = Vector2(0, 102)
 
