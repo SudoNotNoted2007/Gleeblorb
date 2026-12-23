@@ -106,6 +106,8 @@ frame_progress = 0.54406166
 script = ExtResource("5_x3r4a")
 
 [node name="beam" type="Area2D" parent="gleeblorb/ship/spr" unique_id=1765663771]
+collision_layer = 2
+collision_mask = 2
 monitoring = false
 monitorable = false
 

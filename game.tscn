@@ -41,6 +41,8 @@ position = Vector2(-834, -143)
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=795926434]
 position = Vector2(0, 102)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1823326624]
 shape = SubResource("WorldBoundaryShape2D_ryrav")
@@ -256,6 +258,8 @@ scale = Vector2(4, 4)
 
 [node name="StaticBody2D2" type="StaticBody2D" parent="." unique_id=513048503]
 position = Vector2(-2316, -4553)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D2" unique_id=231187190]
 position = Vector2(1191, 617)
@@ -268,6 +272,8 @@ texture = ExtResource("4_fc0e3")
 
 [node name="StaticBody2D3" type="StaticBody2D" parent="." unique_id=1158828435]
 position = Vector2(-4695, -5917)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D3" unique_id=1918277865]
 position = Vector2(1773, 1798.5)
@@ -280,6 +286,8 @@ texture = ExtResource("4_fc0e3")
 
 [node name="StaticBody2D5" type="StaticBody2D" parent="." unique_id=828063567]
 position = Vector2(1920, -5917)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D5" unique_id=1173437012]
 position = Vector2(1773, 1798.5)
@@ -292,6 +300,8 @@ texture = ExtResource("4_fc0e3")
 
 [node name="StaticBody2D4" type="StaticBody2D" parent="." unique_id=322650078]
 position = Vector2(-4695, -5917)
+collision_layer = 3
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D4" unique_id=1321527157]
 position = Vector2(5445, -660.5)
@@ -334,22 +344,32 @@ texture = ExtResource("7_eow3j")
 [node name="flooring" parent="." unique_id=1104591495 instance=ExtResource("8_j5wjh")]
 position = Vector2(11802, -1935)
 scale = Vector2(148.07281, 17.324976)
+collision_layer = 3
+collision_mask = 3
 
 [node name="flooring2" parent="." unique_id=1361504662 instance=ExtResource("8_j5wjh")]
 position = Vector2(9691, -3808)
 scale = Vector2(40.10979, 147.18486)
+collision_layer = 3
+collision_mask = 3
 
 [node name="flooring3" parent="." unique_id=1392990930 instance=ExtResource("8_j5wjh")]
 position = Vector2(-36818, -5486)
 scale = Vector2(72.2912, 590.8092)
+collision_layer = 3
+collision_mask = 3
 
 [node name="flooring5" parent="." unique_id=2063974933 instance=ExtResource("8_j5wjh")]
 position = Vector2(26893, -4951.9995)
 scale = Vector2(72.2912, 590.8092)
+collision_layer = 3
+collision_mask = 3
 
 [node name="flooring4" parent="." unique_id=409699254 instance=ExtResource("8_j5wjh")]
 position = Vector2(-4696, -15517)
 rotation = 1.5707964
 scale = Vector2(140.31245, 2203.85)
+collision_layer = 3
+collision_mask = 3
 
 [editable path="flooring"]

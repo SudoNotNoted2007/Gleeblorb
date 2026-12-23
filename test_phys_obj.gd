@@ -13,12 +13,12 @@ func _ready() -> void:
 	
 func _physics_process(delta: float) -> void:
 	if pulled == true:
-		set_collision_mask_value(1,false)
-		global_position = lerp(global_position,Glee.pos+Vector2(randf_range(-50.0,50.0),200.0+randf_range(-50.0,30.0)),1-exp(-10.5*delta))
+		set_collision_mask_value(2,false)
+		global_position = lerp(global_position,Glee.pos+Vector2(randf_range(-50.0,50.0),150.0),1-exp(-10.5*delta))
 		#look_at(Glee.pos)
 		rotation += .1
 		gravity_scale = 0.0
 	else:
-		set_collision_mask_value(1,true)
+		set_collision_mask_value(2,true)
 		gravity_scale = 2.0
 		#linear_velocity = lerp(linear_velocity,((Glee.pos+Vector2(0.0,300.0))-global_position).normalized()*600.0,1-exp(-7.5*delta))

@@ -11,6 +11,8 @@ bounce = 0.5
 radius = 80.0
 
 [node name="test-phys-obj" type="RigidBody2D" unique_id=1858452155]
+collision_layer = 2
+collision_mask = 2
 physics_material_override = SubResource("PhysicsMaterial_xln8v")
 script = ExtResource("1_xln8v")
 
