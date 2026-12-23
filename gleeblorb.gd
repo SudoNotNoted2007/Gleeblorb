@@ -53,12 +53,15 @@ func _input(event: InputEvent) -> void:
 		velocity.y = JUMP_VELOCITY*3
 		jumps = 1
 		s = States.SPACESHIP
-	if Input.is_action_just_pressed("e") && s == States.IDLE && is_on_floor():
+	if Input.is_action_just_pressed("e"):
+		if s == States.IDLE && is_on_floor():
 		
-		s = States.CONTROLLER
-		#s = States.IDLE
-		#s = States.CONTROLLER
-		return
+			s = States.CONTROLLER
+			#s = States.IDLE
+			#s = States.CONTROLLER
+			return
+		if s == States.SPACESHIP:
+			$ship/spr.visible = !$ship/spr.visible
 	
 func _physics_process(delta: float) -> void:
 	pos = global_position
