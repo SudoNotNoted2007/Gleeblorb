@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://08jqg3o0e7x5" path="res://experimental_loader.tscn" id="1_feb5d"]
 [ext_resource type="PackedScene" uid="uid://28iwi7df73ki" path="res://bumper.tscn" id="2_fc0e3"]
 [ext_resource type="PackedScene" uid="uid://cvunxniqluv48" path="res://gleeblorb.tscn" id="3_7jktm"]
+[ext_resource type="PackedScene" uid="uid://x2ixhtn8snbi" path="res://test_phys_obj.tscn" id="3_vef74"]
 [ext_resource type="Texture2D" uid="uid://dnkc4a5f78auk" path="res://square.png" id="4_fc0e3"]
 [ext_resource type="Texture2D" uid="uid://r8hlbj3vbpxb" path="res://crapsky.png" id="5_ryrav"]
 [ext_resource type="Texture2D" uid="uid://c78jiabjyjcnu" path="res://crapclouds1.png" id="6_eow3j"]
@@ -23,6 +24,8 @@ size = Vector2(1238, 6139)
 size = Vector2(8582, 1221)
 
 [node name="game" type="Node2D" unique_id=1711668575]
+
+[node name="test-phys-obj" parent="." unique_id=1858452155 instance=ExtResource("3_vef74")]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=795926434]
 position = Vector2(0, 102)

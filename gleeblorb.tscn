@@ -105,9 +105,11 @@ autoplay = "default"
 frame_progress = 0.54406166
 script = ExtResource("5_x3r4a")
 
-[node name="Area2D" type="Area2D" parent="gleeblorb/ship/spr" unique_id=1765663771]
+[node name="beam" type="Area2D" parent="gleeblorb/ship/spr" unique_id=1765663771]
+monitoring = false
+monitorable = false
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="gleeblorb/ship/spr/Area2D" unique_id=14914975]
+[node name="c" type="CollisionShape2D" parent="gleeblorb/ship/spr/beam" unique_id=14914975]
 shape = SubResource("ConvexPolygonShape2D_qp4m0")
 
 [node name="sfx" type="AudioStreamPlayer2D" parent="gleeblorb" unique_id=2050933322]
@@ -121,3 +123,6 @@ zoom = Vector2(0.7, 0.7)
 script = ExtResource("3_p8bf0")
 
 [node name="mobile" parent="cam" unique_id=131958115 instance=ExtResource("7_46ls2")]
+
+[connection signal="body_entered" from="gleeblorb/ship/spr/beam" to="gleeblorb" method="_on_beam_body_entered"]
+[connection signal="body_exited" from="gleeblorb/ship/spr/beam" to="gleeblorb" method="_on_beam_body_exited"]

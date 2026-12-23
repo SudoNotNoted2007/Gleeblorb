@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://x2ixhtn8snbi"]
+
+[ext_resource type="Texture2D" uid="uid://dylnhas2r7kiu" path="res://icon.svg" id="1_plm26"]
+[ext_resource type="Script" uid="uid://bii8fig5cwpxo" path="res://test_phys_obj.gd" id="1_xln8v"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_xln8v"]
+friction = 0.6
+bounce = 0.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_46ls2"]
+radius = 64.629715
+
+[node name="test-phys-obj" type="RigidBody2D" unique_id=1858452155]
+physics_material_override = SubResource("PhysicsMaterial_xln8v")
+script = ExtResource("1_xln8v")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=88240225]
+shape = SubResource("CircleShape2D_46ls2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2018411198]
+texture = ExtResource("1_plm26")

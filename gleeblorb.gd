@@ -62,6 +62,7 @@ func _input(event: InputEvent) -> void:
 			return
 		if s == States.SPACESHIP:
 			$ship/spr.visible = !$ship/spr.visible
+			$ship/spr/beam.monitoring = $ship/spr.visible
 	
 func _physics_process(delta: float) -> void:
 	pos = global_position
@@ -207,3 +208,15 @@ func _physics_process(delta: float) -> void:
 		
 	
 	move_and_slide()
+
+
+func _on_beam_body_entered(body: Node2D) -> void:
+	if body is RigidBody2D && $ship/spr.visible == true:
+		body.pulled = true
+		
+
+
+func _on_beam_body_exited(body: Node2D) -> void:
+	if body is RigidBody2D:
+		body.linear_velocity = (body.global_position-global_position)*SPEED/128
+		body.pulled = false
