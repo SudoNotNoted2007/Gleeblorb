@@ -9,8 +9,15 @@ var pulled := false
 func _ready() -> void:
 	set_process(false)
 	Globals.connect("call_to_barm",_call)
+	Globals.connect("kill_animals",_im_sorry_poor_fella)
 	gravity_scale = weight
 	physics_material_override.bounce = bounce
+	
+
+func _im_sorry_poor_fella() -> void:
+	queue_free()
+
+
 func _call() -> void:
 	print("yessir!")
 	sleeping = false

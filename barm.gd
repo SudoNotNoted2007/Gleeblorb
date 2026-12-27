@@ -15,4 +15,7 @@ func _process(delta: float) -> void:
 			if body.gleepad_string == "B":
 				Globals.emit_signal("call_to_barm")
 				body.gleepad_string = ""
+			if body.gleepad_string == "down":
+				#IM SORRY ANIMALS!!!!!!!!!!!!!
+				Globals.emit_signal("kill_animals")
 			

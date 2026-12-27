@@ -106,13 +106,13 @@ func _physics_process(delta: float) -> void:
 				$sfx.play()
 			if dir.y > 0.3 && $sfx.stream != load("res://assets/freesound/public-domain/down.mp3"):
 				_anim_scale(true)
-				gleepad_string = "up"
+				gleepad_string = "down"
 				$sfx.stream = load("res://assets/freesound/public-domain/down.mp3")
 				$sfx.pitch_scale = randf_range(0.8,1.4)
 				$sfx.play()
 			if dir.y < -0.3 && $sfx.stream != load("res://assets/freesound/public-domain/up.mp3"):
 				_anim_scale(true)
-				gleepad_string = "down"
+				gleepad_string = "up"
 				$sfx.stream = load("res://assets/freesound/public-domain/up.mp3")
 				$sfx.pitch_scale = randf_range(0.8,1.4)
 				$sfx.play()
