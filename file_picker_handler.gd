@@ -22,6 +22,7 @@ func _on_file_selected(path: String) -> void:
 		var t = load("res://test_phys_obj.tscn").instantiate()
 		
 		get_parent().add_child(t)
+		t.global_position = Barm.barn_spawn_pos + Vector2(randf_range(-30.0,30.0),0.0)
 		var img : = Image.load_from_file(path)
 		img.resize(256,256,Image.INTERPOLATE_NEAREST)
 		t.a.texture = ImageTexture.create_from_image(img)

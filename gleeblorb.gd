@@ -10,7 +10,7 @@ var jumps : int = 0
 const MAX_JUMPS := 2
 var add_speed := 0.0
 var last_dir : int = 1
-
+var gleepad_string : String = ""
 
 
 #SPACESHIP IS FAST AND BLOWS UP AND OGHGHH!!! ITS SO CRAY CRAY!!

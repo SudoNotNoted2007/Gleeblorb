@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dp0tybkudmw1c"]
+
+[ext_resource type="Texture2D" uid="uid://clsqea21pexk1" path="res://assets/sprites/barm-assets.png" id="1_qviex"]
+[ext_resource type="Script" uid="uid://2xjcc3m0rga0" path="res://barm.gd" id="1_xe17x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l0v1m"]
+size = Vector2(296, 235)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l8yrd"]
+atlas = ExtResource("1_qviex")
+region = Rect2(0, 0, 64, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xe17x"]
+size = Vector2(272, 289)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uvays"]
+atlas = ExtResource("1_qviex")
+region = Rect2(64, 0, 64, 0)
+
+[node name="barm" type="Node2D" unique_id=1026400370]
+script = ExtResource("1_xe17x")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=565715078]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1057395698]
+position = Vector2(122, 37.5)
+shape = SubResource("RectangleShape2D_l0v1m")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=407153945]
+collision_layer = 7
+collision_mask = 7
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=439153536]
+z_index = 10
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_l8yrd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1791986630]
+z_index = 30
+shape = SubResource("RectangleShape2D_xe17x")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1397805050]
+z_index = 10
+position = Vector2(119.99999, 0)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_uvays")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=881830509]
+modulate = Color(0.45452422, 0.45452428, 0.45452422, 1)
+z_index = -5
+position = Vector2(119.99999, 0)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_uvays")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=283608937]
+position = Vector2(124, 34)

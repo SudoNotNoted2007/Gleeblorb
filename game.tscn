@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dxkxvup8e5rgk" path="res://crapclouds2.png" id="7_eow3j"]
 [ext_resource type="PackedScene" uid="uid://7tim4uwwaeju" path="res://flooring.tscn" id="8_j5wjh"]
 [ext_resource type="PackedScene" uid="uid://denck5jcb23be" path="res://file_picker_handler.tscn" id="10_hve3p"]
+[ext_resource type="PackedScene" uid="uid://dp0tybkudmw1c" path="res://barm.tscn" id="11_mfdv2"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ryrav"]
 
@@ -375,4 +376,11 @@ collision_mask = 3
 
 [node name="FilePickerHandler" parent="." unique_id=7451879 instance=ExtResource("10_hve3p")]
 
+[node name="barm" parent="." unique_id=1026400370 instance=ExtResource("11_mfdv2")]
+position = Vector2(2074, -60)
+
+[node name="StaticBody2D" parent="barm" index="1" unique_id=407153945]
+collision_priority = 2.0
+
 [editable path="flooring"]
+[editable path="barm"]
