@@ -22,15 +22,17 @@ func _on_file_selected(path: String) -> void:
 		var t = load("res://test_phys_obj.tscn").instantiate()
 		
 		get_parent().add_child(t)
-		t.a.texture = load(path)
-		var check : = Image.new()
-		var check_err = check.load(path)
+		var img : = Image.load_from_file(path)
+		img.resize(256,256,Image.INTERPOLATE_NEAREST)
+		t.a.texture = ImageTexture.create_from_image(img)
+		#var check : = Image.new()
+		#var check_err = check.load(path)
 		# prevent crash if it actually isnt an image, but it should always be an image, right??
-		if check_err == OK:
-			if check.get_width() < 128 || check.get_height() < 128:
-				print("image is a bit small.... scaling!!!!!")
-				#t.scale *= 4
-				t.a.scale *= 4
+		#if check_err == OK:
+		#	if check.get_width() < 128 || check.get_height() < 128:
+		#		print("image is a bit small.... scaling!!!!!")
+		#		#t.scale *= 4
+		#		t.a.scale *= 4
 		
 		
 		Globals.emit_signal("pass_file",path)
