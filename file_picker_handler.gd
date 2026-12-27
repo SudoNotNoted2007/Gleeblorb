@@ -14,7 +14,7 @@ func _pick() -> void:
 	use_native_dialog = true
 	filters_enabled = true
 	filters = ["*.png"]
-	file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	file_mode = FileDialog.FILE_MODE_OPEN_FILES
 	popup_centered()
 	picking = true
 
@@ -50,3 +50,19 @@ func _on_close_requested() -> void:
 func _on_canceled() -> void:
 	print("CANCELLED PICK")
 	picking = false
+
+
+func _on_files_selected(paths: PackedStringArray) -> void:
+	picking = false
+	for path in paths:
+		
+		if path.contains(".png"):
+			var t = load("res://test_phys_obj.tscn").instantiate()
+			
+			get_parent().add_child(t)
+			t.global_position = Barm.barn_spawn_pos + Vector2(randf_range(-30.0,30.0),0.0)
+			var img : = Image.load_from_file(path)
+			img.resize(256,256,Image.INTERPOLATE_NEAREST)
+			t.a.texture = ImageTexture.create_from_image(img)
+		else:
+			continue

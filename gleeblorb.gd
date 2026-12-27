@@ -121,6 +121,8 @@ func _physics_process(delta: float) -> void:
 			$sfx.stream = null
 			
 	if Input.is_action_just_pressed("ui_accept"):
+		$ship/spr/beam.monitoring = false
+		$ship/spr/beam.hide()
 		if b_tween:
 			b_tween.kill()
 			a.scale = Vector2(3.0,3.0)
@@ -179,6 +181,8 @@ func _physics_process(delta: float) -> void:
 				velocity = velocity.bounce(coll.get_normal())
 			
 		if is_on_wall() && (abs(velocity.x) + abs(velocity.y)) > 1900.0:
+			$ship/spr/beam.monitoring = false
+			$ship/spr/beam.hide()
 			Cam.shake *= 1.2
 			Globals.loader_ref._load("res://explode.tscn",true)
 			if b_tween:
