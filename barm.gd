@@ -4,4 +4,15 @@ static var barn_spawn_pos : Vector2
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	barn_spawn_pos = $Marker2D.global_position
-	process_mode = Node.PROCESS_MODE_DISABLED
+	#set_process()
+	set_physics_process(false)
+func _process(delta: float) -> void:
+	for body in $Area2D.get_overlapping_bodies():
+		#print(body)
+		if body.name == "gleeblorb":
+			if body.gleepad_string == "up" && FilePicker.picking == false:
+				Globals.emit_signal("call_file_pick")
+			if body.gleepad_string == "B":
+				Globals.emit_signal("call_to_barm")
+				body.gleepad_string = ""
+			

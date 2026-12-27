@@ -1,7 +1,7 @@
 extends Node
 signal pass_file(file)
 signal call_file_pick
-
+signal call_to_barm
 var loader_ref = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:

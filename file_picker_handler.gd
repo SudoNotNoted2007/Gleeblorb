@@ -1,5 +1,6 @@
 extends FileDialog
-
+class_name FilePicker
+static var picking = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -9,15 +10,17 @@ func _ready() -> void:
 	
 
 func _pick() -> void:
+	print("PICKING A FILE")
 	use_native_dialog = true
 	filters_enabled = true
 	filters = ["*.png"]
 	file_mode = FileDialog.FILE_MODE_OPEN_FILE
 	popup_centered()
+	picking = true
 
 
 func _on_file_selected(path: String) -> void:
-	
+	picking = false
 	if path.contains(".png"):
 		var t = load("res://test_phys_obj.tscn").instantiate()
 		
@@ -37,3 +40,13 @@ func _on_file_selected(path: String) -> void:
 		
 		
 		Globals.emit_signal("pass_file",path)
+
+
+func _on_close_requested() -> void:
+	print("CANCELLED PICK")
+	picking = false
+
+
+func _on_canceled() -> void:
+	print("CANCELLED PICK")
+	picking = false

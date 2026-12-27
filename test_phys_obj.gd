@@ -8,9 +8,13 @@ var pulled := false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	set_process(false)
+	Globals.connect("call_to_barm",_call)
 	gravity_scale = weight
 	physics_material_override.bounce = bounce
-	
+func _call() -> void:
+	print("yessir!")
+	sleeping = false
+	global_position = Barm.barn_spawn_pos + Vector2(randf_range(-250.0,30.0),0.0)
 func _physics_process(delta: float) -> void:
 	if pulled == true:
 		set_collision_mask_value(2,false)

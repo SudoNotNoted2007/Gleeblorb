@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://2xjcc3m0rga0" path="res://barm.gd" id="1_xe17x"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l0v1m"]
-size = Vector2(296, 235)
+size = Vector2(1198, 472)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_l8yrd"]
 atlas = ExtResource("1_qviex")
@@ -23,11 +23,12 @@ script = ExtResource("1_xe17x")
 [node name="Area2D" type="Area2D" parent="." unique_id=565715078]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1057395698]
-position = Vector2(122, 37.5)
+position = Vector2(-44, -81)
 shape = SubResource("RectangleShape2D_l0v1m")
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=407153945]
 process_mode = 1
+position = Vector2(419, 0)
 collision_layer = 7
 collision_mask = 7
 
@@ -53,5 +54,33 @@ position = Vector2(119.99999, 0)
 scale = Vector2(4, 4)
 texture = SubResource("AtlasTexture_uvays")
 
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=1349949006]
+z_index = 10
+position = Vector2(-194.99997, 0)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_uvays")
+
+[node name="Sprite2D5" type="Sprite2D" parent="." unique_id=80225019]
+modulate = Color(0.45452422, 0.45452428, 0.45452422, 1)
+z_index = -5
+position = Vector2(-143, 0)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_uvays")
+
+[node name="Sprite2D6" type="Sprite2D" parent="." unique_id=148075314]
+z_index = 10
+position = Vector2(-505.99997, 0)
+scale = Vector2(5, 5)
+texture = SubResource("AtlasTexture_uvays")
+
+[node name="Sprite2D7" type="Sprite2D" parent="." unique_id=421152329]
+modulate = Color(0.45452422, 0.45452428, 0.45452422, 1)
+z_index = -5
+position = Vector2(-397, 0)
+scale = Vector2(4, 4)
+texture = SubResource("AtlasTexture_uvays")
+
 [node name="Marker2D" type="Marker2D" parent="." unique_id=283608937]
 position = Vector2(124, 34)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

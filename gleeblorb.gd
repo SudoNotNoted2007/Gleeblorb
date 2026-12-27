@@ -81,37 +81,43 @@ func _physics_process(delta: float) -> void:
 		if $sfx.playing == false:
 			if Input.is_action_just_pressed("e"):
 				_anim_scale(true)
+				gleepad_string = "A"
 				$sfx.stream = load("res://assets/freesound/public-domain/A.mp3")
 				$sfx.pitch_scale = randf_range(0.8,1.4)
 				$sfx.play()
 				
 			if Input.is_action_just_pressed("shift"):
 				_anim_scale(true)
+				gleepad_string = "B"
 				$sfx.stream = load("res://assets/freesound/public-domain/B.mp3")
 				$sfx.pitch_scale = randf_range(0.8,1.4)
 				$sfx.play()
 			if dir.x < -0.3 && $sfx.stream != load("res://assets/freesound/public-domain/left.mp3"):
 				_anim_scale(true)
+				gleepad_string = "left"
 				$sfx.stream = load("res://assets/freesound/public-domain/left.mp3")
 				$sfx.pitch_scale = randf_range(0.8,1.4)
 				$sfx.play()
 			if dir.x > 0.3 && $sfx.stream != load("res://assets/freesound/public-domain/right.mp3"):
 				_anim_scale(true)
+				gleepad_string = "right"
 				$sfx.stream = load("res://assets/freesound/public-domain/right.mp3")
 				$sfx.pitch_scale = randf_range(0.8,1.4)
 				$sfx.play()
 			if dir.y > 0.3 && $sfx.stream != load("res://assets/freesound/public-domain/down.mp3"):
 				_anim_scale(true)
+				gleepad_string = "up"
 				$sfx.stream = load("res://assets/freesound/public-domain/down.mp3")
 				$sfx.pitch_scale = randf_range(0.8,1.4)
 				$sfx.play()
 			if dir.y < -0.3 && $sfx.stream != load("res://assets/freesound/public-domain/up.mp3"):
 				_anim_scale(true)
+				gleepad_string = "down"
 				$sfx.stream = load("res://assets/freesound/public-domain/up.mp3")
 				$sfx.pitch_scale = randf_range(0.8,1.4)
 				$sfx.play()
 		if dir == Vector2.ZERO && $sfx.playing == false && $sfx.stream != load("res://assets/freesound/public-domain/A.mp3") && $sfx.stream != load("res://assets/freesound/public-domain/B.mp3"):
-			
+			gleepad_string = ""
 			$sfx.stream = null
 			
 	if Input.is_action_just_pressed("ui_accept"):
@@ -143,6 +149,7 @@ func _physics_process(delta: float) -> void:
 			Cam.shake = 0.0
 			s = States.IDLE
 	if s == States.IDLE:
+		gleepad_string = ""
 		motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
 		_chklastdir()
 		# Add the gravity.

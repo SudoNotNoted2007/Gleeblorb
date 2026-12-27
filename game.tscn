@@ -377,7 +377,7 @@ collision_mask = 3
 [node name="FilePickerHandler" parent="." unique_id=7451879 instance=ExtResource("10_hve3p")]
 
 [node name="barm" parent="." unique_id=1026400370 instance=ExtResource("11_mfdv2")]
-position = Vector2(2074, -60)
+position = Vector2(1980, 0)
 
 [node name="StaticBody2D" parent="barm" index="1" unique_id=407153945]
 collision_priority = 2.0
