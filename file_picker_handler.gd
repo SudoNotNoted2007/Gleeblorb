@@ -1,0 +1,28 @@
+extends FileDialog
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	Globals.connect("call_file_pick",_pick)
+	set_process(false)
+	set_physics_process(false)
+	
+
+func _pick() -> void:
+	use_native_dialog = true
+	filters_enabled = true
+	filters = ["*.png"]
+	file_mode = FileDialog.FILE_MODE_OPEN_FILE
+	popup_centered()
+
+
+func _on_file_selected(path: String) -> void:
+	var t = load("res://test_phys_obj.tscn").instantiate()
+	get_parent().add_child(t)
+	t.a.texture = load(path)
+	var check : = Image.new()
+	var check_err = check.load(path)
+	if check_err == OK:
+		if check.get_width() < 128 || check.get_height() < 128:
+			t.scale *= 4
+	Globals.emit_signal("pass_file",path)

@@ -45,6 +45,12 @@ func _chklastdir() -> void:
 
 
 func _input(event: InputEvent) -> void:
+	if Input.is_action_just_pressed("debug_key"):
+		print("ohh yooo hooo")
+		Globals.emit_signal("call_file_pick")
+	
+	
+	
 	if Input.is_action_just_pressed("shift") && s == States.IDLE:
 		a.rotation_degrees = 360
 		motion_mode = CharacterBody2D.MOTION_MODE_FLOATING

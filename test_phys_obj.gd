@@ -1,7 +1,7 @@
 extends RigidBody2D
 class_name PhysicsObject
 var pulled := false
-
+@onready var a : =  $Sprite2D
 @export var weight := 2.0
 @export var bounce := 0.5
 

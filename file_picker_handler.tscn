@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://denck5jcb23be"]
+
+[ext_resource type="Script" uid="uid://dp4yfln8kdgd2" path="res://file_picker_handler.gd" id="1_ax01f"]
+
+[node name="FilePickerHandler" type="FileDialog" unique_id=7451879]
+script = ExtResource("1_ax01f")
+
+[connection signal="file_selected" from="." to="." method="_on_file_selected"]
