@@ -5,6 +5,7 @@ static var picking = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Globals.connect("call_file_pick",_pick)
+	access = FileDialog.ACCESS_FILESYSTEM
 	set_process(false)
 	set_physics_process(false)
 	

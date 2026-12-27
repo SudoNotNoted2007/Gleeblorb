@@ -44,6 +44,19 @@ func _chklastdir() -> void:
 		last_dir = 1
 
 
+func _SPACESHIP_YAY() -> void:
+	a.rotation_degrees = 360
+	$ship/spr/beam.monitoring = false
+	$ship/spr.visible = false
+	motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
+	_bounce()
+	add_speed = 0.0
+	velocity.y = JUMP_VELOCITY*3
+	jumps = 1
+	s = States.SPACESHIP
+	return
+
+
 func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("debug_key"):
 		print("ohh yooo hooo")
@@ -51,16 +64,7 @@ func _input(event: InputEvent) -> void:
 	
 	
 	
-	if Input.is_action_just_pressed("shift") && s == States.IDLE:
-		a.rotation_degrees = 360
-		$ship/spr/beam.monitoring = false
-		$ship/spr.visible = false
-		motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
-		_bounce()
-		add_speed = 0.0
-		velocity.y = JUMP_VELOCITY*3
-		jumps = 1
-		s = States.SPACESHIP
+	
 	if Input.is_action_just_pressed("e"):
 		if s == States.IDLE && is_on_floor():
 		
@@ -69,8 +73,12 @@ func _input(event: InputEvent) -> void:
 			#s = States.CONTROLLER
 			return
 		if s == States.SPACESHIP:
+			print("hi bro?")
+			await get_tree().create_timer(0.1).timeout
 			$ship/spr.visible = !$ship/spr.visible
 			$ship/spr/beam.monitoring = $ship/spr.visible
+	if Input.is_action_just_pressed("shift") && s == States.IDLE:
+		_SPACESHIP_YAY()
 	
 func _physics_process(delta: float) -> void:
 	pos = global_position
