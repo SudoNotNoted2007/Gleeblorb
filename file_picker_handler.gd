@@ -8,12 +8,16 @@ func _ready() -> void:
 	set_process(false)
 	set_physics_process(false)
 	
-
-func _pick() -> void:
+# id = 0 == images | id = 1 == .txt
+func _pick(id : int = 0) -> void:
 	print("PICKING A FILE")
 	use_native_dialog = true
 	filters_enabled = true
-	filters = ["*.png"]
+	match id:
+		0:
+			filters = ["*.png"]
+		1:
+			filters = ["*.txt"]
 	file_mode = FileDialog.FILE_MODE_OPEN_FILES
 	popup_centered()
 	picking = true

@@ -53,6 +53,8 @@ func _input(event: InputEvent) -> void:
 	
 	if Input.is_action_just_pressed("shift") && s == States.IDLE:
 		a.rotation_degrees = 360
+		$ship/spr/beam.monitoring = false
+		$ship/spr.visible = false
 		motion_mode = CharacterBody2D.MOTION_MODE_FLOATING
 		_bounce()
 		add_speed = 0.0
@@ -181,8 +183,7 @@ func _physics_process(delta: float) -> void:
 				velocity = velocity.bounce(coll.get_normal())
 			
 		if is_on_wall() && (abs(velocity.x) + abs(velocity.y)) > 1900.0:
-			$ship/spr/beam.monitoring = false
-			$ship/spr/beam.hide()
+			
 			Cam.shake *= 1.2
 			Globals.loader_ref._load("res://explode.tscn",true)
 			if b_tween:
