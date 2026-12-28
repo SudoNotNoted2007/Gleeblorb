@@ -31,8 +31,11 @@ func _speak() -> void:
 	tw.tween_property(self,"rotation",0.0,0.4).set_trans(Tween.TRANS_BACK)
 func _call() -> void:
 	print("yessir!")
+	set_collision_mask_value(2,false)
 	sleeping = false
-	global_position = Barm.barn_spawn_pos + Vector2(randf_range(-250.0,30.0),0.0)
+	pulled = false
+	global_position = Barm.barn_spawn_pos
+	set_collision_mask_value(2,true)
 func _physics_process(delta: float) -> void:
 	if pulled == true:
 		set_collision_mask_value(2,false)
