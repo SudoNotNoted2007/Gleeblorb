@@ -13,7 +13,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 		body.modulate = Color.from_hsv(randf_range(0.0,1.0),randf_range(0.5,1.0),randf_range(0.7,1.0))
 		$spr.play("wait")
 		$Timer.one_shot = true
-		$Timer.wait_time = 0.2
+		$Timer.wait_time = 0.5
 		$Timer.start()
 
 func _on_timer_timeout() -> void:
