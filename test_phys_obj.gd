@@ -48,6 +48,9 @@ func _physics_process(delta: float) -> void:
 
 func _on_timer_timeout() -> void:
 	if stream is Object:
+		var t = preload("res://text.tscn").instantiate()
+		get_parent().add_child(t)
+		t.global_position = global_position-Vector2(t.size.x,40.0)
 		$AudioStreamPlayer2D.stream = stream
 		$AudioStreamPlayer2D.pitch_scale = randf_range(0.75,1.3)
 		$AudioStreamPlayer2D.play()

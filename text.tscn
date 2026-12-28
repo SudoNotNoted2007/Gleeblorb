@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cyllcoctyntff"]
+
+[ext_resource type="Script" uid="uid://dljm5o82svevr" path="res://label.gd" id="1_aohfb"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xln8v"]
+font_size = 128
+outline_size = 64
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" unique_id=457630841]
+offset_left = -40.0
+offset_top = -349.0
+text = "text"
+label_settings = SubResource("LabelSettings_xln8v")
+visible_characters = 0
+visible_ratio = 0.0
+script = ExtResource("1_aohfb")
