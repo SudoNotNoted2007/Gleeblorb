@@ -14,7 +14,9 @@ config/name="battletown-game"
 run/main_scene="uid://b74fj2xfksrdn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/max_fps=60
-config/icon="res://icon.svg"
+config/icon="uid://d1tksr63bgwp5"
+config/macos_native_icon="res://exports/gleeb-self.icns"
+config/windows_native_icon="res://exports/gleeb-self.ico"
 
 [autoload]
 
