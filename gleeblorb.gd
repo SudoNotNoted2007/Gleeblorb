@@ -173,11 +173,11 @@ func _physics_process(delta: float) -> void:
 			a.play("idle")
 		a.rotation = lerp_angle(a.rotation,0.0,1-exp(-4.5*delta))
 		if not is_on_floor():
-			a.skew = lerp(a.skew,0.4*dir,1-exp(-1.5*delta))
+			a.skew = lerp(a.skew,0.6*dir,1-exp(-1.5*delta))
 			#a.rotation_degrees = lerp(a.rotation_degrees,45.0*last_dir,1-exp(-2.5*delta))
 			velocity += get_gravity() * delta
 		else:
-			a.skew = lerp(a.skew,0.0,1-exp(-2.5*delta))
+			a.skew = lerp(a.skew,0.4*dir,1-exp(-2.5*delta))
 			
 			if velocity.y >= 0.0:
 				jumps = 0
