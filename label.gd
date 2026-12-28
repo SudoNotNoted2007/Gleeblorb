@@ -3,6 +3,8 @@ extends Label
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	var rand = randi_range(0,Globals.txt_arr.size()-1)
+	text = Globals.txt_arr[rand]
 	set_process(false)
 	set_physics_process(false)
 	visible_characters = 0
