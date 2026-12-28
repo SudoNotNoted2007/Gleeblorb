@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://dsd8caxhkik8y"]
+
+[ext_resource type="Script" uid="uid://b4xjolrakpd0i" path="res://mscolor.gd" id="1_ptyvv"]
+[ext_resource type="Texture2D" uid="uid://dyt78eppqdqw5" path="res://assets/sprites/mscolor.png" id="2_3i5h5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pctg1"]
+atlas = ExtResource("2_3i5h5")
+region = Rect2(0, 0, 64, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wbx5j"]
+atlas = ExtResource("2_3i5h5")
+region = Rect2(64, 0, 64, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bno67"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pctg1")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wbx5j")
+}],
+"loop": 1,
+"name": &"wait",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwk65"]
+size = Vector2(92.75, 73.75)
+
+[node name="mscolor" type="Node2D" unique_id=1666141152]
+scale = Vector2(4, 4)
+script = ExtResource("1_ptyvv")
+
+[node name="spr" type="AnimatedSprite2D" parent="." unique_id=1528459989]
+sprite_frames = SubResource("SpriteFrames_bno67")
+animation = &"wait"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=174626805]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=863837757]
+position = Vector2(-2.875, 26.875)
+shape = SubResource("RectangleShape2D_kwk65")
+
+[node name="Timer" type="Timer" parent="." unique_id=1498272927]
+one_shot = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
