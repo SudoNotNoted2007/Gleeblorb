@@ -3,10 +3,65 @@
 [ext_resource type="Script" uid="uid://cbo46dd2ylo5v" path="res://gleeblorb.gd" id="1_ty6uc"]
 [ext_resource type="Texture2D" uid="uid://dfqa16ci87rqu" path="res://gleeb.png" id="1_vd7dr"]
 [ext_resource type="Texture2D" uid="uid://d1tksr63bgwp5" path="res://gleeb-self.png" id="2_p8bf0"]
+[ext_resource type="Texture2D" uid="uid://cowmyntsdpolw" path="res://assets/sprites/gleeb-anim.png" id="3_8hsio"]
 [ext_resource type="Script" uid="uid://ci3er85yluv0s" path="res://cam.gd" id="3_p8bf0"]
 [ext_resource type="Texture2D" uid="uid://bsdybbphxqqru" path="res://beam.png" id="4_8hsio"]
 [ext_resource type="Script" uid="uid://cm0xmffdiv5hy" path="res://beam.gd" id="5_x3r4a"]
 [ext_resource type="PackedScene" uid="uid://csnsb1su1cx80" path="res://mobile.tscn" id="7_46ls2"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3r4a"]
+atlas = ExtResource("3_8hsio")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mpuvq"]
+atlas = ExtResource("3_8hsio")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bf4dh"]
+atlas = ExtResource("3_8hsio")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a7jc4"]
+atlas = ExtResource("3_8hsio")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8kn1x"]
+atlas = ExtResource("3_8hsio")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1n6cc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_p8bf0")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3r4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mpuvq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bf4dh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3r4a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a7jc4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8kn1x")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 16.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_a3lvw"]
 radius = 37.0
@@ -54,10 +109,11 @@ points = PackedVector2Array(-5, -53, 5, -53, 45, 65, -45, 65)
 z_index = 2
 script = ExtResource("1_ty6uc")
 
-[node name="Sprite2D" type="Sprite2D" parent="gleeblorb" unique_id=167027095]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="gleeblorb" unique_id=25746142]
 rotation = 6.2831855
 scale = Vector2(3, 3)
-texture = ExtResource("2_p8bf0")
+sprite_frames = SubResource("SpriteFrames_1n6cc")
+animation = &"walk"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="gleeblorb" unique_id=358660314]
 shape = SubResource("CapsuleShape2D_a3lvw")

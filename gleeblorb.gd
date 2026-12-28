@@ -2,7 +2,7 @@ extends CharacterBody2D
 class_name Glee
 
 @onready var ship: Sprite2D = $ship
-@onready var a: Sprite2D = $Sprite2D
+@onready var a: AnimatedSprite2D = $Sprite2D
 const SPEED = 600.0
 const JUMP_VELOCITY = -600.0
 static var pos : Vector2 = Vector2.ZERO
@@ -161,11 +161,16 @@ func _physics_process(delta: float) -> void:
 			Cam.shake = 0.0
 			s = States.IDLE
 	if s == States.IDLE:
+		
 		gleepad_string = ""
 		motion_mode = CharacterBody2D.MOTION_MODE_GROUNDED
 		_chklastdir()
 		# Add the gravity.
 		var dir = Input.get_axis("left","right")
+		if abs(dir) > 0.0:
+			a.play("walk")
+		else:
+			a.play("idle")
 		a.rotation = lerp_angle(a.rotation,0.0,1-exp(-4.5*delta))
 		if not is_on_floor():
 			a.skew = lerp(a.skew,0.4*dir,1-exp(-1.5*delta))
