@@ -14,18 +14,31 @@ func _pick(id : int = 0) -> void:
 	print("PICKING A FILE")
 	use_native_dialog = true
 	filters_enabled = true
+	file_mode = FileDialog.FILE_MODE_OPEN_FILES
 	match id:
 		0:
 			filters = ["*.png"]
 		1:
 			filters = ["*.txt"]
-	file_mode = FileDialog.FILE_MODE_OPEN_FILES
+		2:
+			filters = ["*.mp3","*.wav"]
+			file_mode = FileDialog.FILE_MODE_OPEN_FILE
+		#	file
+	
 	popup_centered()
 	picking = true
 
 
 func _on_file_selected(path: String) -> void:
 	picking = false
+	if path.contains(".mp3") || path.contains(".wav"):
+	#	print(current_file)
+		#var s = 
+		
+		if path.contains(".mp3"):
+			Screamo.sfx = AudioStreamMP3.load_from_file(path)
+		else:
+			Screamo.sfx = AudioStreamWAV.load_from_file(path)
 	if path.contains(".png"):
 		var t = load("res://test_phys_obj.tscn").instantiate()
 		

@@ -1,0 +1,187 @@
+[gd_scene format=3 uid="uid://cpk6c4xm3aak0"]
+
+[ext_resource type="Script" uid="uid://cfos0aw4ackxu" path="res://screamo.gd" id="1_3kv2v"]
+[ext_resource type="Texture2D" uid="uid://dy7ce3b8h4ssq" path="res://assets/sprites/screamo.png" id="1_fnm7g"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3kv2v"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r5udu"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wgk4o"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6gd4"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nkv38"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mqia7"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sid6k"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g7btp"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrsoq"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(64, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mdfxk"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(128, 128, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n6gd4"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3kv2v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r5udu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wgk4o")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6gd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nkv38")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mqia7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sid6k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_g7btp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrsoq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mdfxk")
+}],
+"loop": 0,
+"name": &"scream",
+"speed": 24.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bj8h8"]
+atlas = ExtResource("1_fnm7g")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="Animation" id="Animation_nkv38"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_mqia7"]
+resource_name = "new_animation"
+loop_mode = 1
+step = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.1473304, 0.974979), Vector2(1, 1.3935382)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AnimatedSprite2D:rotation")
+tracks/1/interp = 4
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, 6.447957, -0.27515197]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sid6k"]
+_data = {
+&"RESET": SubResource("Animation_nkv38"),
+&"new_animation": SubResource("Animation_mqia7")
+}
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3iymk"]
+size = Vector2(130.25, 122.75)
+
+[node name="screamo" type="Node2D" unique_id=2119390545]
+z_index = -1
+scale = Vector2(4, 4)
+script = ExtResource("1_3kv2v")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1419194112]
+z_index = 2
+position = Vector2(8, -1)
+sprite_frames = SubResource("SpriteFrames_n6gd4")
+animation = &"scream"
+autoplay = "default"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=637715152]
+position = Vector2(0, 23)
+texture = SubResource("AtlasTexture_bj8h8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=984679656]
+libraries/ = SubResource("AnimationLibrary_sid6k")
+autoplay = &"new_animation"
+
+[node name="Area2D" type="Area2D" parent="." unique_id=956529615]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=74091625]
+position = Vector2(-2.375, 10.625)
+shape = SubResource("RectangleShape2D_3iymk")
+
+[node name="sfx" type="AudioStreamPlayer2D" parent="." unique_id=929174852]
+max_distance = 4000.0
+
+[connection signal="finished" from="sfx" to="." method="_on_sfx_finished"]

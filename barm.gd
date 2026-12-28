@@ -1,6 +1,7 @@
 extends Node2D
 class_name Barm
 static var barn_spawn_pos : Vector2
+var screaming = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	OS.request_permission("ACCESS_FILESYSTEM")
